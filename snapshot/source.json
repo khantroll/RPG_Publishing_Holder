@@ -1,0 +1,13 @@
+{
+  "source_repository": "khantroll/agent-skill-catalog",
+  "source_commit": "108961c5b68353961c042b6804444efce6c62e2c",
+  "scope": "project-specific RPG and desktop publishing only",
+  "copied": "19 SKILL.md packages with their licenses and notices; RPG tools, geometry, schemas, templates and three evaluation reports; desktop publishing documentation",
+  "adapted": [
+    "packages/manifest.json",
+    "scripts/package_manager.py",
+    "tests/test_packages.py"
+  ],
+  "omitted": "unrelated private catalog content, third-party module, supplied reference artwork and private outputs",
+  "local_tests": "not rerun in holder"
+}

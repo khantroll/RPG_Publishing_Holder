@@ -1,0 +1,45 @@
+# Ordered development backlog and acceptance gates
+
+## Phase 0 — baseline (implemented upstream)
+- [x] Nine desktop publishing and ten RPG skills.
+- [x] Glyph coordinate importer, SVG preview, scoped references and dependencies.
+- [x] Polygon/circle map schema, explicit walls, 17 symbols, six themes.
+- [x] Synthetic fixture, five glyph tests and eight geometry tests reported passing upstream.
+- [x] Two Black Pyramid pilots and one theme pilot.
+- [ ] Re-run package/tool/geometry tests in holder and render demo; record actual evidence.
+
+## Phase 1 — geometry correctness (next)
+- [ ] Explicit wall/door opening semantics, units, calibrated scale/grid origin, per-feature source spans and review confidence.
+- [ ] Floor union/holes, supported curves, robust overlaps/intersections, door-to-wall attachment and orientation.
+- [ ] Adjacency and traversable links separate from clue dependencies, continuity and collision checks; do not assume all areas reachable.
+- [ ] Label placement and reconstruction review; fixtures for orthogonal, circular, diagonal, disconnected, overlapping and secret areas.
+- Acceptance: stable geometry hash; verified source/render correspondence, no unintended openings or overlaps; intentional invalid fixtures rejected. No VTT claim without review.
+
+## Phase 2 — visual refinement
+- [ ] Classic blue: solid exterior, white continuous floor, clipped fine grid, integrated labels, oriented doors, curves/diagonals, semantic symbols and generated key. Add page-level north/scale/key/encounter-table integration where appropriate.
+- [ ] Old-school crosshatching, parchment texture, theme-specific widths, symbol variants and typography.
+- [ ] Verify print readability and monochrome at intended size.
+- [ ] Modern illustrated terrain/furniture/shadows with rights-cleared assets; tactical preset remains distinct from actual illustrated battlemap.
+- Acceptance: side-by-side renders, identical geometry and feature coordinates, actual visual review.
+
+## Phase 3 — private Black Pyramid reconstruction
+- [ ] Reopen complete ASCII maps and descriptions, verify hash.
+- [ ] Resolve Floor 1 door orientations, room 8 boundary, unlabeled detail glyphs, scale; reconcile 4/26/29 and marker 16 without inventing answers.
+- [ ] Trace/review remaining floors and inn maps, record confirmed/inferred/unresolved geometry.
+- [ ] Referee maps in classic blue, mono, parchment and technical; preserve original maps and text in companion source, integrate keys.
+- Acceptance: every door, region and marker reviewed against source; unresolved issues documented, no certified topology if ambiguous.
+
+## Phase 4 — publication and play aids
+- [ ] Reusable semantic module parser/generator: read-aloud, DM notes, trap/treasure, stat blocks, tables, handouts, timelines, references, quick sheets.
+- [ ] Full adventure state validation: keys, consumable clues, gates, routes, softlocks; report contradictions rather than rewrite.
+- [ ] Verify source fidelity, navigation, clue accuracy, spoiler separation and legibility. Expand edition templates only with rules provenance.
+- [ ] Native Typst/Scribus and printer preflight trials when available.
+
+## Phase 5 — player maps and VTT
+- [ ] Explicit region/feature masks and secret topology/metadata audit.
+- [ ] Reviewed scale, grid, walls/doors and lighting; neutral scene negative tests.
+- [ ] Version-specific Foundry/Universal VTT adapter, actual local import (alignment, doors, line of sight, grid).
+- [ ] World/wilderness/city/hex engine, optional CampaignConsole integration, illustrated workflow.
+- [ ] Independent baseline/assisted agents with matched tools and fixtures; compare correctness, time/cost and visual quality.
+
+Each milestone: focused tests, visual evidence, versions, hashes, limitations and progress-log update. Use synthetic rights-cleared public fixtures. Do not claim measured uplift from single-agent pilots.
