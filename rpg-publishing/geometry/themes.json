@@ -1,0 +1,44 @@
+{
+  "classic-blue": [
+    "#367e9c",
+    "#ffffff",
+    "#367e9c",
+    "#a5c6d1",
+    "solid"
+  ],
+  "monochrome": [
+    "#dedbd4",
+    "#ffffff",
+    "#222222",
+    "#cccccc",
+    "solid"
+  ],
+  "old-school-ink": [
+    "#f3f0e9",
+    "#ffffff",
+    "#272522",
+    "#c9c7c2",
+    "hatch"
+  ],
+  "parchment": [
+    "#b69a70",
+    "#f3e4c3",
+    "#705334",
+    "#c8b18a",
+    "paper"
+  ],
+  "technical": [
+    "#183545",
+    "#dcecf0",
+    "#24566c",
+    "#a0c4ce",
+    "solid"
+  ],
+  "tactical": [
+    "#303538",
+    "#858786",
+    "#25282a",
+    "#a6a8a6",
+    "solid"
+  ]
+}
