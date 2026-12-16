@@ -1,0 +1,750 @@
+{
+  "schema_version": 1,
+  "release": "0.1.0",
+  "release_state": "preview",
+  "format": "agent-skills",
+  "execution_policy": "host-owned",
+  "skills": [
+    {
+      "name": "asc-desktop-publishing",
+      "version": "0.1.0",
+      "description": "Plan and produce professional print or digital publications, selecting an editable layout workflow, coordinating editorial design, typography, preflight and visual review.",
+      "path": "packages/skills/asc-desktop-publishing",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "829ee60f2445bc7bbf34cfd9ab54a0106ed011ee250d9f0695eafb3b6a118658",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-editorial-layout",
+      "version": "0.1.0",
+      "description": "Design editorial page grids, recurring styles and readable spreads for magazines, newsletters, brochures and other multipage publications.",
+      "path": "packages/skills/asc-editorial-layout",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "9e1372d41e7ba99f0bdb9db4354a394b83f7db0ed658df4107dfefa3ebd05878",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-print-typography",
+      "version": "0.1.0",
+      "description": "Choose and audit typefaces, paragraph styles, line lengths, spacing, kerning and glyph coverage for legible, consistent print and digital publications.",
+      "path": "packages/skills/asc-print-typography",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "dda2468732f8f3df242278263afb5ae4a6d7a61cee3ad22e28fcaafd896c1900",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-scribus",
+      "version": "0.1.0",
+      "description": "Create and revise editable Scribus publications with master pages, named styles, linked text frames, packaged assets and verified PDF export.",
+      "path": "packages/skills/asc-scribus",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "856398e00f4a3ee4fcaa74d115ab0c365599b85cc7de9f0b9152249104f33eb1",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-typst",
+      "version": "0.1.0",
+      "description": "Build repeatable typeset publications in Typst with semantic content, reusable templates, controlled dependencies and inspected PDF proofs.",
+      "path": "packages/skills/asc-typst",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "97a57f602ee98116b9fb19a5906a3268411ad0fc566e355016627d0c4564f09c",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-paged-media",
+      "version": "0.1.0",
+      "description": "Produce paginated HTML/CSS publications using a verified renderer, print-specific layout rules and measured PDF page checks.",
+      "path": "packages/skills/asc-paged-media",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "7957f4b9e2381edb7bed1b635487e4f9e0f633b6609c58b436be22c5283b42b9",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-book-production",
+      "version": "0.1.0",
+      "description": "Compose long-form books and manuals with stable chapter structures, front and back matter, cross-references, indexes and verified pagination.",
+      "path": "packages/skills/asc-book-production",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "b0de5dc3bb11ba7f4496bed0d8770b17fe64b6098d035a4d2c6ad0d0948b7247",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-print-preflight",
+      "version": "0.1.0",
+      "description": "Inspect exact publication PDFs against printer requirements for page boxes, bleed, fonts, image resolution, color and requested PDF standards.",
+      "path": "packages/skills/asc-print-preflight",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "5aaaad23e8def5cb0cd0a02d334b08c0126b9d091a0da65c3eca26967bbd52b9",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-publication-review",
+      "version": "0.1.0",
+      "description": "Review rendered publications page by page for content fidelity, layout defects, readability, accessibility and delivery acceptance.",
+      "path": "packages/skills/asc-publication-review",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method; no upstream text copied",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New original instruction-only desktop publishing method."
+      ],
+      "files": {
+        "SKILL.md": "14eeba2bf08b68883e72e9f4602ab8cc8fe0256fa300feb37759f6c7db10d7d2",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "fad7e3a24941e9f465260c3ca994f47c80de2daf228eebc98af1cea0410f939f"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional for planning; required when invoking a local renderer",
+        "filesystem": "required to build or inspect artifacts",
+        "retrieval": "optional; use version-matched documentation when needed"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only; runtime untested",
+        "codex-cli": "layout supported by package manager; invocation untested",
+        "claude-code": "layout supported by package manager; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-rpg-publication",
+      "version": "0.1.0",
+      "description": "Coordinate a source-faithful tabletop RPG publication with separate referee and player artifacts, map validation, ruleset-aware layout and release review.",
+      "path": "packages/skills/asc-rpg-publication",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "0e1fd59adfb8ad36e755484df88c23deae35abfb7849105ade53882e904f5ff6",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-rpg-module-layout",
+      "version": "0.1.0",
+      "description": "Design referee-friendly RPG adventures with keyed encounters, read-aloud boxes, traps, treasure, stat blocks, tables and cross-references while preserving source rules.",
+      "path": "packages/skills/asc-rpg-module-layout",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "bfed3d8e36957f17b923f46dc6a548a8b0569be4643da1266c3e92f9f6f914a6",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-dungeon-cartography",
+      "version": "0.1.0",
+      "description": "Transcribe ASCII or scanned dungeon maps into provenance-bearing coordinates, validate labels and geometry, and render deterministic referee and reviewed player maps.",
+      "path": "packages/skills/asc-dungeon-cartography",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "4abadda5ed4fa06bee4660ab99b7005062a3e0c189069e350e4ef30580805e75",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-world-cartography",
+      "version": "0.1.0",
+      "description": "Produce consistent regional, wilderness, city and hex maps with source-grounded scale, routes, geography and separate referee overlays.",
+      "path": "packages/skills/asc-world-cartography",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "b84cc9167d4fd6f4dcaf6923449f5fa56ee559fac48f13062ed4d67a6c3276b9",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-rpg-statblocks",
+      "version": "0.1.0",
+      "description": "Format creature, NPC and hazard statistics according to the source RPG edition without inventing values, converting mechanics or importing incompatible rules.",
+      "path": "packages/skills/asc-rpg-statblocks",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "2ec9ecbf07b61d081015e4c456fc4f3171935ba979b27660c662bcddae901ac6",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-rpg-encounter-design",
+      "version": "0.1.0",
+      "description": "Organize or design playable encounters with edition-specific mechanics, information boundaries, player choices and consequences.",
+      "path": "packages/skills/asc-rpg-encounter-design",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "8cf2e6ab730b9b9d7c2655db10a68503708d0a9e8634373a6473791d9674cc44",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-adventure-validation",
+      "version": "0.1.0",
+      "description": "Check scoped encounter references, map labels, clues, keys, gates and transitions; report uncertainties and do not silently repair the adventure.",
+      "path": "packages/skills/asc-adventure-validation",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "bae33fa44d37a8d58c9232238432d8ae3af26a14e51292c86ce2de2fc71bf754",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-rpg-handouts",
+      "version": "0.1.0",
+      "description": "Produce separate printable player letters, diaries, puzzle clues and other props from approved source passages without leaking referee-only information.",
+      "path": "packages/skills/asc-rpg-handouts",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "dd7c193546181ef96d2c3c0155ec37b21d6e2f0297729868601dc8df92527fdc",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-rpg-art-direction",
+      "version": "0.1.0",
+      "description": "Set a coherent original RPG illustration and map style while preserving source facts, rights, clues, legibility and navigation.",
+      "path": "packages/skills/asc-rpg-art-direction",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "432cc7e6fbadcd3ed9f49fe022eada0fa3da4495f8ba9e271c30dd6c3e3edf4a",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    },
+    {
+      "name": "asc-vtt-export",
+      "version": "0.1.0",
+      "description": "Prepare reviewed map geometry and player-safe assets for virtual tabletops, with explicit scale and verified export compatibility.",
+      "path": "packages/skills/asc-vtt-export",
+      "source_catalog_id": null,
+      "source_commit": null,
+      "source_sha256": null,
+      "source_url": null,
+      "provenance": "original catalog-authored method",
+      "license": "MIT",
+      "license_scope": "original instruction text only",
+      "changes": [
+        "New RPG publishing method."
+      ],
+      "files": {
+        "SKILL.md": "0d9146162b7a39b26673bf2cfff93116b450d5e15a76afc81115b552f7567118",
+        "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
+        "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
+      },
+      "runtime_dependencies": [],
+      "capabilities": {
+        "shell": "optional; required for local engine execution",
+        "filesystem": "required for artifacts",
+        "retrieval": "optional; check rules/target documentation when authorized"
+      },
+      "structural_validation": "hashes generated; repository validation pending",
+      "behavioral_validation": "not run; preview only",
+      "runtime_compatibility": {
+        "generic": "instruction-only",
+        "codex-cli": "layout supported; invocation untested",
+        "claude-code": "layout supported; invocation untested",
+        "tank": "consumer-contract-only",
+        "hail": "consumer-contract-only",
+        "conclave": "consumer-contract-only",
+        "local-agents": "consumer-contract-only"
+      },
+      "evaluation_evidence": null
+    }
+  ]
+}
