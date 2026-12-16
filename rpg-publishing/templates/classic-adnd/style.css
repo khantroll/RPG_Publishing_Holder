@@ -1,0 +1,11 @@
+/* Original classic-inspired referee layout; no publisher assets. */
+@page {size:letter; margin:.65in}
+body {font-family:serif; font-size:11pt; line-height:1.25; color:#20201d}
+h1,h2,h3 {color:#743624; break-after:avoid}
+.encounters {column-count:2; column-gap:.28in}
+.read-aloud {border:1px solid #9b8a6b; background:#f8f2e6; padding:8pt; break-inside:avoid}
+.statblock,.handout,.map {break-inside:avoid}
+.statblock {border-top:2px solid #743624; border-bottom:1px solid #743624; padding:6pt; background:#f3eee3}
+.dm-note {border-left:2px solid #743624; padding-left:6pt}
+table {border-collapse:collapse; width:100%}
+td,th {border-bottom:1px solid #d8d0c2; text-align:left; padding:3pt}

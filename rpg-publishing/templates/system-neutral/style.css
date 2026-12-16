@@ -1,0 +1,6 @@
+@page {size:letter; margin:.7in}
+body {font-family:serif; font-size:11pt; line-height:1.35}
+h1,h2,h3 {break-after:avoid}
+.encounters {column-count:2; column-gap:.25in}
+.read-aloud,.statblock,.handout,.map {break-inside:avoid; border:1px solid #555; padding:7pt}
+.dm-note {border-left:2px solid #555; padding-left:6pt}
