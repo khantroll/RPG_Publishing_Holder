@@ -38,3 +38,12 @@
 - Private Black Pyramid fixtures: no matching filenames found in workstation user folders, Google Drive or the server; the search of two large drives was incomplete. Nothing restored.
 - Commit 07eabf0 accidentally contained merge-conflict markers in this file; fixed in the following commit. No code changed; tests not run.
 - Next: user supplies the original files (see BLACK-PYRAMID.md inventory); verify the source SHA-256, then add a private manifest under the artifact folder's evaluations/.
+
+
+## 2026-12-17 — artifact recovery and replica verification
+- Sync re-test: synthetic file SHA-256 matched on workstation and server; folder complete, no errors. Server: about 850 MiB RAM available, load 0.05, no swap activity, 23 GiB disk free. Workstation CPU was at 100% from unrelated work.
+- Recovered the original black_pyramid.txt (62,470 bytes; SHA-256 matches BLACK-PYRAMID.md), its readme, one differing ASCII variant archive and copies of the three evaluation reports. A private manifest and missing-item inventory are under evaluations/ in the artifact folder.
+- Still missing: the eight listed pilot PDFs/ZIPs/test report, both blue-map reference images, the Floor 1 draft, SVG maps and theme renders. The MacBook and earlier cloud-chat downloads were not searched.
+- 8 artifact files: replica verified by SHA-256 on the server (8/8 OK); an independent copy on a second workstation drive also matched.
+- Changed paths: docs/PROGRESS.md, docs/ROADMAP.md. No code changed; tests not run. Private files are not in Git.
+- Next: user checks the MacBook and earlier chat downloads for missing items; then ROADMAP Phase 0 test re-run and Phase 1.
