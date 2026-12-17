@@ -43,3 +43,9 @@
 - [ ] Independent baseline/assisted agents with matched tools and fixtures; compare correctness, time/cost and visual quality.
 
 Each milestone: focused tests, visual evidence, versions, hashes, limitations and progress-log update. Use synthetic rights-cleared public fixtures. Do not claim measured uplift from single-agent pilots.
+
+## Infrastructure pilot (Citadelraven)
+- [x] Private Forgejo pull mirror of this repository (`main` parity checked).
+- [x] Private artifact sync, workstation to server, verified with a synthetic file.
+- [ ] Independent backup and test restore.
+- [ ] Restore private Black Pyramid fixtures and verify source hash.

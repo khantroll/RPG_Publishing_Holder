@@ -61,3 +61,24 @@ Nextcloud: Projects/RPG_Publishing_Holder/{source,references,artifacts,evaluatio
 - Then batch remaining repositories by size, use least-privilege GitHub read credentials only for private mirrors, verify each. LinuxMCE alone ~1.94 GiB; leave it last. LFS/releases/metadata require separate inventory and backup. No destructive migration.
 
 References: https://forgejo.org/docs/latest/user/repo-mirror/ ; https://apps.yunohost.org/app/nextcloud ; https://docs.nextcloud.com/server/stable/user_manual/en/files/access_webdav.html . Verify the installed version and local API docs before applying.
+
+## 6. Deployed configuration and verification (2026-12-17)
+Artifact sync uses the Syncthing profile above; Nextcloud is deferred. Device IDs, addresses, hostnames and server paths are deliberately not recorded here.
+
+| Setting | XENOS (workstation) | Citadelraven (server) |
+|---|---|---|
+| Syncthing version | 2.2.0 (winget package, starts at sign-in, UI on loopback) | 2.1.3 (existing install, UI on loopback) |
+| Folder ID | `rpg-publishing` | `rpg-publishing` |
+| Folder type | Send Only | Receive Only |
+| File versioning | none | Simple, keep 2 |
+| Minimum free disk | default | 10 GiB |
+
+Folder layout: `source/`, `references/`, `artifacts/`, `evaluations/`, `handoffs/`, outside any Git working tree. No workstation firewall rules were added; other shared folders and devices on the server were not changed. The server configuration was backed up before the change.
+
+Observed:
+- Devices connected; one synthetic test file arrived with a matching SHA-256.
+- Deleting the test file on the workstation removed it from the server and left one copy in the server's version store.
+- The Forgejo repository is a private pull mirror; its `main` matched GitHub at `a548d01`.
+- Not yet verified at this point: other refs, a test clone, and backup/restore.
+
+Undo: remove the `rpg-publishing` folder and the workstation device in the server's Syncthing UI; on the workstation delete the sign-in task and uninstall Syncthing. Receive Only with versioning is not a backup.
