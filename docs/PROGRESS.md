@@ -8,3 +8,8 @@
 - Public holder intentionally omits third-party module, reference images, private PDFs and private geometry draft.
 - No new renderer work or fresh local tests in transfer. Prior test reports are historical evidence.
 - Next action: run package/tool/geometry tests and demo, inspect outputs, then Phase 1 geometry correctness. Record results here.
+
+## 2026-12-17 — Citadelraven infrastructure pilot
+- User confirmed Forgejo/Tailscale installed on YunoHost, 25–30 GB free; Nextcloud reinstall possible, T1700 no longer available.
+- Prepared read-only audit and opt-in private pull mirror/WebDAV verification script and deployment runbook. GitHub remains authoritative; no bulk migration, public exposure or private artifact upload.
+- No direct server connector available; no remote installation, configuration or live API tests performed. Next action: user runs audit locally, reviews actual storage paths/old data, creates pilot mirror and Nextcloud workspace using runbook. Record verification and backup/restore before expansion.
