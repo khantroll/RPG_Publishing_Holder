@@ -3,6 +3,8 @@
 ## Current pilot status (2026-12-17)
 Local agent reported a private pull mirror with matching GitHub main at the time of its check. XENOS-side Syncthing send-only workspace and device configured. Server-side pairing/folder creation and SHA-256 transfer test proposed and approved for execution by the user in their local workflow; completion evidence not yet available in this chat. Do not infer completion. No host identifiers, credentials or private data are recorded here.
 
+Update (same day): server-side pairing and the SHA-256 transfer test are complete; see README.md section 6.
+
 ## Authority and boundaries
 GitHub remains code authority; Forgejo is private pull mirror. XENOS is the artifact writer; Citadelraven is a receive-only replica. Do not deposit cloud outputs directly in that replica: receive-only local changes do not propagate to XENOS. Do not change the MacBook's existing folders, add firewall rules, expose ports, install server apps, or switch to bidirectional sync for this pilot. Keep private artifacts outside Git. Sync and file versioning are not independent backups.
 

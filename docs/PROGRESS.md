@@ -22,13 +22,19 @@
 - User reports RPG Publishing migration to Forgejo complete. No direct connection to Forgejo in this session; mirror privacy, pull mode, branch/ref parity and test clone remain to be independently verified.
 - Next: manually sync the mirror, compare main and other refs against GitHub, test clone; configure a private Syncthing artifact folder (workstation send-only, server receive-only), verify synthetic file readback and SHA-256, monitor disk and RAM. Preserve an independent backup before bulk migration or real private artifact replication.
 
-<<<<<<< HEAD
 ## 2026-12-17 — cloud-agent access decision
 - Local agent reports private Forgejo pull mirror/main parity and XENOS-side Syncthing setup; server-side sync proof still awaiting result. Keep original MacBook shares untouched.
 - Added cloud-access decision record and explicit local artifact authority/verification gates. Direct custom MCP plan eligibility must be confirmed; secure outbound tunnel documented but not deployed. Existing GitHub plus local agents is the immediate path, optional cloud exchange only with approval. No new server apps, ports, uploads or live configuration changes.
-=======
+
 ## 2026-12-17 — artifact sync configured and verified
 - Configured Syncthing: workstation send-only, server receive-only with simple versioning (keep 2) and a 10 GiB free-space floor. Synthetic file SHA-256 matched; versioned copy confirmed after deletion. Forgejo pull mirror is private and `main` matched GitHub at `a548d01`.
 - Changed paths: infrastructure/citadelraven/README.md (section 6), docs/PROGRESS.md, docs/ROADMAP.md. No code changed; package/tool/geometry tests not run.
 - Next: independent backup of the Forgejo mirror with a test restore, then restore private fixtures into the artifact folder and verify hashes.
->>>>>>> 44eeab7 (Document Citadelraven artifact sync configuration and verification)
+
+## 2026-12-17 — backup, test restore, fixture search
+- Created a YunoHost backup of Forgejo and copied it to a workstation drive, outside the synced folder; SHA-256 matched on both ends. The archive contains application secrets: keep it private.
+- Test restore from the workstation copy: `git fsck --full` passed, a clone gave `a548d01` with 93 files, and the database dump ends with the PostgreSQL completion marker. The database was not loaded and the application was not reinstalled.
+- The mirror was behind GitHub by the documentation commits made today (scheduled refresh).
+- Private Black Pyramid fixtures: no matching filenames found in workstation user folders, Google Drive or the server; the search of two large drives was incomplete. Nothing restored.
+- Commit 07eabf0 accidentally contained merge-conflict markers in this file; fixed in the following commit. No code changed; tests not run.
+- Next: user supplies the original files (see BLACK-PYRAMID.md inventory); verify the source SHA-256, then add a private manifest under the artifact folder's evaluations/.

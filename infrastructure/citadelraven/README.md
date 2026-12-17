@@ -77,6 +77,8 @@ Folder layout: `source/`, `references/`, `artifacts/`, `evaluations/`, `handoffs
 
 Observed:
 - Devices connected; one synthetic test file arrived with a matching SHA-256.
+- Test file SHA-256 on both ends: `0a17b841a501343225c70211caf7c409084354f89469987deb35dd694d015708`.
+- After sync: server about 800 MiB RAM available, 716 MiB swap in use with no swap activity in a short sample, 23 GiB disk free. The workstation CPU was at 100% from unrelated work.
 - Deleting the test file on the workstation removed it from the server and left one copy in the server's version store.
 - The Forgejo repository is a private pull mirror; its `main` matched GitHub at `a548d01`.
 - Not yet verified at this point: other refs, a test clone, and backup/restore.

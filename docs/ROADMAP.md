@@ -47,5 +47,5 @@ Each milestone: focused tests, visual evidence, versions, hashes, limitations an
 ## Infrastructure pilot (Citadelraven)
 - [x] Private Forgejo pull mirror of this repository (`main` parity checked).
 - [x] Private artifact sync, workstation to server, verified with a synthetic file.
-- [ ] Independent backup and test restore.
+- [x] Independent Forgejo backup and repository test restore (one-off; full application restore not tried).
 - [ ] Restore private Black Pyramid fixtures and verify source hash.
