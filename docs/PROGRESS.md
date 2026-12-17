@@ -13,3 +13,7 @@
 - User confirmed Forgejo/Tailscale installed on YunoHost, 25–30 GB free; Nextcloud reinstall possible, T1700 no longer available.
 - Prepared read-only audit and opt-in private pull mirror/WebDAV verification script and deployment runbook. GitHub remains authoritative; no bulk migration, public exposure or private artifact upload.
 - No direct server connector available; no remote installation, configuration or live API tests performed. Next action: user runs audit locally, reviews actual storage paths/old data, creates pilot mirror and Nextcloud workspace using runbook. Record verification and backup/restore before expansion.
+
+## 2026-12-17 — post-audit deployment decision
+- User supplied local audit; resource-constrained profile selected for initial deployment. Defer Nextcloud, use existing Syncthing for one-writer artifact replication if available; verify networking rather than assume tailnet. Keep exact host inventory private.
+- Prioritize private Forgejo pilot via UI, independent backup and restore, synthetic file sync proof and resource monitoring. No server changes or live tests performed by assistant. See resource-constrained deployment option in infrastructure/citadelraven/README.md.

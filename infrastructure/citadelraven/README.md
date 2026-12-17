@@ -5,6 +5,16 @@ User reports YunoHost, Forgejo and Tailscale already installed, 25–30 GB free.
 
 GitHub remains authoritative (cloud agents can use it); Forgejo is a PRIVATE pull mirror, not a second writable authority. Start with RPG_Publishing_Holder only. Its GitHub source is currently public; no change to GitHub visibility made. Keep all private sources, artwork, PDFs and personal data out of public Git. Do not expose Forgejo, Nextcloud or SSH to the internet for agent access. Do not create shared public links.
 
+## Resource-constrained deployment option (post-audit)
+If the host has limited RAM, other active applications or swap use, defer Nextcloud and use an existing Syncthing installation for an initial private artifact replica instead. This supersedes the Nextcloud installation step for that profile. Do not assume Tailscale is present from prior notes: verify installation, then configure separately only if needed. No public port exposure or anonymous sharing. Keep host-specific audit output, app inventory, network identifiers and storage paths local rather than in this public repository.
+
+1. Preserve leftover application data and current app/database backups on an independent destination. Verify recovery; do not remove orphan data merely to free space.
+2. Use Forgejo's New Migration UI, Git source, private pull mirror, GitHub pilot URL, no optional metadata/LFS initially; compare main SHA and refs, clone to a trusted workstation.
+3. On an approved workstation create a private folder outside any Git working tree, with source/, references/, artifacts/, evaluations/, handoffs/. Pair existing Syncthing devices through their authenticated UIs; share only this folder. Workstation send-only, server receive-only for the initial one-writer pilot; enable modest server file versioning, e.g. simple keep 2, monitor disk usage including versions. Set minimum free disk space to 10 GiB (or equivalent in installed UI); initial content target 1 GiB, not a hard quota. Test with a small synthetic file and SHA-256 on each host. Never synchronize live Git repos, databases, credentials, app configs or backup repositories this way. Receive-only is not deletion protection; independent backups remain required.
+4. Monitor available RAM, swap-in/out, disk, and other services while syncing. Do not run builds on the host. Expand only after stable pilot and restore verification. Nextcloud is optional later if memory and storage headroom allow; cloud-agent access still requires a separately authorized supported integration.
+
+References: https://forgejo.org/docs/latest/user/repo-mirror/ ; https://docs.syncthing.net/users/foldertypes.html ; https://docs.syncthing.net/users/versioning.html ; https://docs.nextcloud.com/server/stable/admin_manual/installation/system_requirements.html .
+
 ## 1. Server preflight
 SSH from a trusted Tailscale-connected device with your existing account. Clone the public holder as an ordinary user:
 ```sh
