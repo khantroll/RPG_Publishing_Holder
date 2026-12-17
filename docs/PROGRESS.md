@@ -21,3 +21,7 @@
 ## 2026-12-17 — pilot mirror migration
 - User reports RPG Publishing migration to Forgejo complete. No direct connection to Forgejo in this session; mirror privacy, pull mode, branch/ref parity and test clone remain to be independently verified.
 - Next: manually sync the mirror, compare main and other refs against GitHub, test clone; configure a private Syncthing artifact folder (workstation send-only, server receive-only), verify synthetic file readback and SHA-256, monitor disk and RAM. Preserve an independent backup before bulk migration or real private artifact replication.
+
+## 2026-12-17 — cloud-agent access decision
+- Local agent reports private Forgejo pull mirror/main parity and XENOS-side Syncthing setup; server-side sync proof still awaiting result. Keep original MacBook shares untouched.
+- Added cloud-access decision record and explicit local artifact authority/verification gates. Direct custom MCP plan eligibility must be confirmed; secure outbound tunnel documented but not deployed. Existing GitHub plus local agents is the immediate path, optional cloud exchange only with approval. No new server apps, ports, uploads or live configuration changes.
