@@ -48,4 +48,4 @@ Each milestone: focused tests, visual evidence, versions, hashes, limitations an
 - [x] Private Forgejo pull mirror of this repository (`main` parity checked).
 - [x] Private artifact sync, workstation to server, verified with a synthetic file.
 - [x] Independent Forgejo backup and repository test restore (one-off; full application restore not tried).
-- [x] Restore private Black Pyramid source and verify its hash (earlier pilot outputs and reference images still missing).
+- [x] Restore private Black Pyramid source, pilot outputs and reference images and verify hashes (later Floor 1 draft and six-theme renders still missing).

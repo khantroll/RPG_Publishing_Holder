@@ -47,3 +47,11 @@
 - 8 artifact files: replica verified by SHA-256 on the server (8/8 OK); an independent copy on a second workstation drive also matched.
 - Changed paths: docs/PROGRESS.md, docs/ROADMAP.md. No code changed; tests not run. Private files are not in Git.
 - Next: user checks the MacBook and earlier chat downloads for missing items; then ROADMAP Phase 0 test re-run and Phase 1.
+
+## 2026-12-17 — publication artifacts and references recovered
+- A recovery package from the original cloud conversation was imported into the private artifact folder. All 46 files in its manifest matched by size and SHA-256; no existing file was overwritten.
+- Recovered: pilot PDFs, both publishing pilot ZIP packages, test report, HTML layouts, page renders and two blue-map reference images. The ZIPs hold 36 entries, including 8 SVG maps and 4 map JSON files. Standalone PDFs and archived copies may be different builds; both are kept.
+- Still missing: the later geometric Floor 1 draft and rendered six-theme outputs.
+- Replica: 59 of 59 files matched by SHA-256 on the server (one needed a manual rescan to be picked up). A new independent copy on a second workstation drive matched. Private manifest, inventory and ZIP content list updated; earlier versions kept.
+- Changed paths: docs/PROGRESS.md, docs/ROADMAP.md. No code changed; recovered scripts not run; tests not run. Private files are not in Git.
+- Next: ROADMAP Phase 0 test re-run, then Phase 1 geometry correctness.
