@@ -17,3 +17,7 @@
 ## 2026-12-17 — post-audit deployment decision
 - User supplied local audit; resource-constrained profile selected for initial deployment. Defer Nextcloud, use existing Syncthing for one-writer artifact replication if available; verify networking rather than assume tailnet. Keep exact host inventory private.
 - Prioritize private Forgejo pilot via UI, independent backup and restore, synthetic file sync proof and resource monitoring. No server changes or live tests performed by assistant. See resource-constrained deployment option in infrastructure/citadelraven/README.md.
+
+## 2026-12-17 — pilot mirror migration
+- User reports RPG Publishing migration to Forgejo complete. No direct connection to Forgejo in this session; mirror privacy, pull mode, branch/ref parity and test clone remain to be independently verified.
+- Next: manually sync the mirror, compare main and other refs against GitHub, test clone; configure a private Syncthing artifact folder (workstation send-only, server receive-only), verify synthetic file readback and SHA-256, monitor disk and RAM. Preserve an independent backup before bulk migration or real private artifact replication.
