@@ -127,6 +127,11 @@ def validate(m, check_label_collisions=True):
             point(r['center']); x,y=r['center']; rad=r['radius']
             if not number(rad) or not 0<rad<=min(x,y,w-x,h-y): raise ValueError('Invalid circle')
         else: raise ValueError('Unknown region')
+    try:
+        from boolean import available as exact_geometry_available, union_regions
+        if exact_geometry_available(): union_regions(m)
+    except ImportError:
+        pass
     wall_ids = []
     for i, wall in enumerate(m['walls']):
         a,b,wid = _wall_data(wall)
@@ -146,14 +151,20 @@ def validate(m, check_label_collisions=True):
     for door in m.get('doors', []):
         if not isinstance(door, dict) or 'at' not in door: raise ValueError('Invalid door')
         point(door['at']); _orientation(door.get('orientation'))
-        if 'opening' in door and door['opening'] not in ('single', 'double', 'locked', 'secret'):
+        legacy_type = door.get('opening')
+        door_type = door.get('type', 'single' if legacy_type in (None, 'locked') else legacy_type)
+        if door_type not in ('single', 'double', 'secret'):
             raise ValueError('Invalid door opening')
+        if 'type' in door and legacy_type is not None and legacy_type not in ('single', 'double', 'secret'):
+            raise ValueError('Door type/opening conflict')
+        state = door.get('state', 'locked' if legacy_type == 'locked' else 'closed')
+        if state not in ('open', 'closed', 'locked'): raise ValueError('Invalid door state')
         _provenance(door.get('provenance'), 'Door')
         if 'wall_id' in door:
             if door['wall_id'] not in wall_ids: raise ValueError('Door references unknown wall')
             if not number(door.get('offset')) or not number(door.get('width')) or door['offset'] < 0 or door['width'] <= 0: raise ValueError('Invalid door interval')
             wall = m['walls'][wall_ids.index(door['wall_id'])]; a,b,_ = _wall_data(wall); length = math.dist(a,b)
-            if door['offset'] + door['width']/2 > length: raise ValueError('Door opening outside wall')
+            if door['offset'] - door['width']/2 < 0 or door['offset'] + door['width']/2 > length: raise ValueError('Door opening outside wall')
             expected = _door_position(wall, door['offset'])
             if math.dist(expected, door['at']) > 1e-6: raise ValueError('Door position does not match wall offset')
             if door.get('orientation') is not None:
@@ -225,24 +236,64 @@ def adjacency(m, traversable_only=True):
             result[regions[0]].add(regions[1]); result[regions[1]].add(regions[0])
     return {key: sorted(value) for key, value in result.items()}
 
+
+def physically_validated_adjacency(m):
+    """Return only door adjacencies whose center is covered by both wall regions.
+
+    This is deliberately separate from ``adjacency``: declared links are not
+    promoted to physical connectivity merely because their endpoints exist.
+    Exact coverage uses optional Shapely in the RC environment.
+    """
+    validate(m)
+    try:
+        from shapely.geometry import Point, Polygon
+    except ImportError as exc:
+        raise RuntimeError('Physical connectivity checks require optional Shapely') from exc
+    geometries = {}
+    for i, region in enumerate(m['regions']):
+        rid = region.get('id', f'region-{i+1}')
+        if region['kind'] == 'polygon': geometries[rid] = Polygon(region['points'], region.get('holes', []))
+        else:
+            from shapely.geometry import Point as ShapelyPoint
+            geometries[rid] = ShapelyPoint(region['center']).buffer(region['radius'], quad_segs=32)
+    walls = {(_wall_data(w)[2] or f'wall-{i+1}'): w for i, w in enumerate(m['walls'])}
+    result = {rid: set() for rid in geometries}
+    for door in m.get('doors', []):
+        wall = walls.get(door.get('wall_id')); regions = wall.get('regions', []) if isinstance(wall, dict) else []
+        if door.get('type', door.get('opening')) == 'secret' or len(regions) != 2: continue
+        point = Point(door['at'])
+        if all(geometries[rid].covers(point) for rid in regions):
+            result[regions[0]].add(regions[1]); result[regions[1]].add(regions[0])
+    return {key: sorted(value) for key, value in result.items()}
+
 def render(m,theme='classic-blue',legend=True):
     validate(m)
     bg,floor,ink,grid,texture=THEMES[theme]; w,h,g=m['width'],m['height'],m['grid']; s=32; pad=22
-    esc=html.escape; title=esc(m['title']); kinds=sorted({f['kind'] for f in m['features']}); W=w*s+2*pad; H=h*s+2*pad; cols=max(1,int(W//125)); extra=(math.ceil((len(kinds)+len(m.get('doors', [])))/cols)*28+36) if legend else 0
+    esc=html.escape; title=esc(m['title']); kinds=sorted({f['kind'] for f in m['features']}); door_legend=sorted({(d.get('type') or ('single' if d.get('opening') in (None, 'locked') else d.get('opening')), d.get('state', 'locked' if d.get('opening') == 'locked' else 'closed')) for d in m.get('doors', [])}); W=w*s+2*pad; H=h*s+2*pad; cols=max(1,int(W//125)); extra=(math.ceil((len(kinds)+len(door_legend))/cols)*28+36) if legend else 0
     def xy(p): return (pad+p[0]*s,pad+p[1]*s)
     def shape(r):
         if r['kind']=='circle':
             x,y=xy(r['center']);return f'<circle cx="{x}" cy="{y}" r="{r["radius"]*s}"/>'
         return '<polygon points="'+' '.join(f'{x},{y}' for x,y in map(xy,r['points']))+'"/>'
-    shapes=''.join(map(shape,m['regions'])); holes=''.join('<polygon points="'+' '.join(f'{x},{y}' for x,y in map(xy,h))+'"/>' for r in m['regions'] for h in r.get('holes', [])); step=g*s; ox,oy=m.get('grid_origin',[0,0]);
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H+extra}" viewBox="0 0 {W} {H+extra}">',f'<title>{title} — referee {m["status"]}</title>',f'<desc>Geometry SHA-256 {digest(m)}; grid spacing is {g} drawing units with origin {ox},{oy}.</desc>',f'<defs><clipPath id="floor">{shapes}</clipPath><mask id="floor-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="black"/><g fill="white">{shapes}</g><g fill="black">{holes}</g></mask><pattern id="grid" width="{step}" height="{step}" x="{pad+ox*s}" y="{pad+oy*s}" patternUnits="userSpaceOnUse"><path d="M {step} 0 H 0 V {step}" stroke="{grid}" stroke-width=".65" fill="none"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="{ink}" stroke-width=".6" opacity=".45"/></pattern><pattern id="paper" width="37" height="41" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r=".8" fill="{ink}" opacity=".12"/><circle cx="23" cy="29" r="1.1" fill="{ink}" opacity=".10"/></pattern></defs>',f'<rect width="{W}" height="{H}" fill="{bg}"/>']
+    def ring_path(points):
+        pts=[xy(p) for p in points]
+        return 'M '+' L '.join(f'{x:g},{y:g}' for x,y in pts)+' Z'
+    clip_shapes=[]
+    for region in m['regions']:
+        if region['kind']=='circle': clip_shapes.append(shape(region))
+        else:
+            rings=[region['points']]+[list(reversed(hole)) for hole in region.get('holes', [])]
+            clip_shapes.append(f'<path d="{" ".join(ring_path(ring) for ring in rings)}"/>')
+    shapes=''.join(map(shape,m['regions'])); clip_geometry=''.join(clip_shapes); step=g*s; ox,oy=m.get('grid_origin',[0,0]);
+    out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H+extra}" viewBox="0 0 {W} {H+extra}">',f'<title>{title} — referee {m["status"]}</title>',f'<desc>Geometry SHA-256 {digest(m)}; grid spacing is {g} drawing units with origin {ox},{oy}.</desc>',f'<defs><clipPath id="floor"><g fill-rule="nonzero" clip-rule="nonzero">{clip_geometry}</g></clipPath><pattern id="grid" width="{step}" height="{step}" x="{pad+ox*s}" y="{pad+oy*s}" patternUnits="userSpaceOnUse"><path d="M {step} 0 H 0 V {step}" stroke="{grid}" stroke-width=".65" fill="none"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="{ink}" stroke-width=".6" opacity=".45"/></pattern><pattern id="paper" width="37" height="41" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r=".8" fill="{ink}" opacity=".12"/><circle cx="23" cy="29" r="1.1" fill="{ink}" opacity=".10"/></pattern></defs>',f'<rect width="{W}" height="{H}" fill="{bg}"/>']
     if texture=='hatch': out.append(f'<rect width="{W}" height="{H}" fill="url(#hatch)"/>')
     if theme != "classic-blue": out.append(f'<g fill="none" stroke="{ink}" stroke-width="4" stroke-linejoin="round">{shapes}</g>')
-    out.extend([f'<rect width="{W}" height="{H}" fill="{floor}" mask="url(#floor-mask)"/>',f'<rect width="{W}" height="{H}" fill="url(#grid)" mask="url(#floor-mask)"/>'])
+    out.extend([f'<rect width="{W}" height="{H}" fill="{floor}" clip-path="url(#floor)"/>',f'<rect width="{W}" height="{H}" fill="url(#grid)" clip-path="url(#floor)"/>'])
     if texture=='paper': out.append(f'<rect width="{W}" height="{H}" fill="url(#paper)"/>')
     wall_ids = [(_wall_data(w)[2] or f'wall-{i+1}') for i,w in enumerate(m['walls'])]
     for i, wall in enumerate(m['walls']):
-        a,b,_ = _wall_data(wall); length=math.dist(a,b); cuts=sorted([(d['offset']-d['width']/2,d['offset']+d['width']/2) for d in m.get('doors',[]) if d.get('wall_id')==wall_ids[i]])
+        a,b,_ = _wall_data(wall); length=math.dist(a,b); cuts=[(opening['start'], opening['end']) for opening in wall.get('openings', [])] if isinstance(wall, dict) else []
+        cuts += [(d['offset']-d['width']/2,d['offset']+d['width']/2) for d in m.get('doors',[]) if d.get('wall_id')==wall_ids[i]]; cuts=sorted(cuts)
         spans=[]; cursor=0
         for start,end in cuts:
             if start>cursor: spans.append((cursor,start))
@@ -253,8 +304,9 @@ def render(m,theme='classic-blue',legend=True):
             p=(_door_position(wall,start) if start else a); q=(_door_position(wall,end) if end<length else b); x,y=xy(p); u,v=xy(q);out.append(f'<path d="M{x} {y} L{u} {v}" stroke="{ink}" stroke-width="{3 if theme=="classic-blue" else 4}" stroke-linecap="square"/>')
     for door in m.get('doors', []):
         x, y = xy(door['at']); angle = door.get('orientation', 0)
-        opening = {'single': 'D', 'double': 'DD', 'locked': 'L', 'secret': 'S', None: 'D'}[door.get('opening')]
-        out.append(f'<g transform="translate({x} {y}) rotate({angle})" fill="{floor}" stroke="{ink}" stroke-width="1.5"><rect x="-7" y="-3" width="14" height="6"/><text x="0" y="3" text-anchor="middle" font-size="6" fill="{ink}" stroke="none">{opening}</text></g>')
+        door_type = door.get('type') or ('single' if door.get('opening') in (None, 'locked') else door.get('opening')); opening = {'single': 'D', 'double': 'DD', 'secret': 'S'}[door_type]
+        state = door.get('state', 'closed'); width = door.get('width', .5) * s
+        out.append(f'<g transform="translate({x} {y}) rotate({angle})" data-door-type="{html.escape(door_type)}" data-door-state="{html.escape(state)}" fill="{floor}" stroke="{ink}" stroke-width="1.5"><rect x="{-width/2:g}" y="-3" width="{width:g}" height="6"/><text x="0" y="3" text-anchor="middle" font-size="6" fill="{ink}" stroke="none">{opening}</text></g>')
     def symbol(kind,x,y,angle=0): return f'<g transform="translate({x} {y}) rotate({angle})" color="{ink}" stroke="{ink}" stroke-width="1.5" fill="{floor}" stroke-linejoin="round">{SYMBOLS[kind]}</g>'
     for f in m['features']:
         x,y=xy(f['at']);out.append(symbol(f['kind'],x,y,f.get('angle',0)))
@@ -265,9 +317,9 @@ def render(m,theme='classic-blue',legend=True):
         for i,k in enumerate(kinds):
             x=pad+12+(i%cols)*(W-2*pad)/cols;y=H+35+(i//cols)*28
             out.append(symbol(k,x,y));out.append(f'<text x="{x+16}" y="{y+4}" font-family="sans-serif" font-size="10" fill="{ink}">{esc(k.replace("-"," "))}</text>')
-        for i, door in enumerate(m.get('doors', [])):
+        for i, (door_type, state) in enumerate(door_legend):
             x=pad+12+(i%cols)*(W-2*pad)/cols;y=H+35+((len(kinds)+i)//cols)*28
-            out.append(f'<text x="{x}" y="{y+4}" font-family="sans-serif" font-size="10" fill="{ink}">door: {esc(door.get("opening", "single"))}</text>')
+            out.append(f'<text x="{x}" y="{y+4}" font-family="sans-serif" font-size="10" fill="{ink}">door: {esc(door_type)} ({esc(state)})</text>')
     return '\n'.join(out+['</svg>'])
 
 def main():

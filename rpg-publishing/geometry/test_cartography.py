@@ -1,6 +1,6 @@
 import copy, json, unittest, xml.etree.ElementTree as ET
 from pathlib import Path
-from cartography import THEMES, SYMBOLS, adjacency, render, validate, digest
+from cartography import THEMES, SYMBOLS, adjacency, physically_validated_adjacency, render, validate, digest
 from demo import fixture
 
 class GeometryTests(unittest.TestCase):
@@ -74,7 +74,7 @@ class GeometryTests(unittest.TestCase):
 
     def test_overlapping_regions_and_holes_are_valid_architecture(self):
         m=self.architectural_fixture(); self.assertTrue(validate(m)); svg=render(m)
-        self.assertIn('floor-mask',svg); self.assertIn('url(#floor-mask)',svg)
+        self.assertIn('clip-rule="nonzero"',svg); self.assertIn('url(#floor)',svg)
 
     def test_hole_must_be_inside_region(self):
         m=self.architectural_fixture(); m['regions'][0]['holes'][0][0]=[0,0]
@@ -84,9 +84,22 @@ class GeometryTests(unittest.TestCase):
         m=self.architectural_fixture(); m['regions'][0]['holes'][0][0]=[1,2]
         with self.assertRaises(ValueError): validate(m)
 
+    def test_intersecting_holes_are_rejected_by_exact_backend(self):
+        m=self.architectural_fixture(); m['regions'][0]['holes'].append([[2.5,2.5],[4,2.5],[4,4],[2.5,4]])
+        with self.assertRaises(ValueError): validate(m)
+
     def test_door_must_attach_to_wall_interval(self):
         m=self.architectural_fixture(); m['doors'][0]['at']=[5,4]
         with self.assertRaises(ValueError): validate(m)
+
+    def test_door_interval_cannot_cross_wall_boundary(self):
+        m=self.architectural_fixture(); m['doors'][0]['offset']=.25
+        with self.assertRaises(ValueError): validate(m)
+
+    def test_door_type_state_width_and_wall_opening_render(self):
+        m=self.architectural_fixture(); m['doors'][0].update(type='double',state='locked',opening='double',width=1.5)
+        m['walls'][0]['openings']=[{'start':.25,'end':.5}]
+        s=render(m); self.assertIn('data-door-state="locked"',s); self.assertIn('width="48"',s); self.assertIn('door: double (locked)',s)
 
     def test_connections_reference_regions(self):
         m=self.architectural_fixture(); m['connections'][0]['to']='missing'
@@ -95,6 +108,9 @@ class GeometryTests(unittest.TestCase):
     def test_adjacency_separates_clue_edges(self):
         m=self.architectural_fixture(); m['connections'].append({'from':'west','to':'east','kind':'clue'})
         self.assertEqual(adjacency(m)['west'],['east'])
+
+    def test_physical_adjacency_is_separate_from_declared_links(self):
+        m=self.architectural_fixture(); self.assertEqual(physically_validated_adjacency(m)['west'],['east'])
 
     def test_png_pipeline_starts_from_canonical_svg(self):
         from render_png import svg_document

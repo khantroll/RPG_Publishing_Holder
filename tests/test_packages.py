@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -69,7 +70,16 @@ class PackageTests(unittest.TestCase):
     def test_symlink_escape_is_rejected(self):
         with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as outside:
             project=Path(d)
-            (project/'.claude').symlink_to(outside,target_is_directory=True)
+            link=project/'.claude'
+            try:
+                link.symlink_to(outside,target_is_directory=True)
+            except OSError:
+                # Windows may deny symlink creation without Developer Mode or
+                # SeCreateSymbolicLinkPrivilege. A junction is still a
+                # reparse-point path escape and exercises the same resolver.
+                result=subprocess.run(['cmd','/c','mklink','/J',str(link),str(outside)],capture_output=True,text=True)
+                if result.returncode:
+                    self.fail(f'Could not create symlink or junction: {result.stderr or result.stdout}')
             with self.assertRaises(ValueError):manager.install_plan(self.skills,project,'claude')
             self.assertEqual(list(Path(outside).iterdir()),[])
 

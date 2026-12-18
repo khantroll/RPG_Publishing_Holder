@@ -2,7 +2,7 @@
 
 ## Scope
 
-This milestone addresses the P0/P1 findings in the v0.3 Alpha review. It uses a rights-cleared synthetic architectural fixture; private Black Pyramid source and generated maps remain in the synchronized artifact workspace.
+This milestone addresses the P0/P1 findings in the v0.3 Alpha review. It uses a rights-cleared synthetic architectural fixture; private Black Pyramid source and generated maps remain in the synchronized artifact workspace. The later RC run supersedes this report for release evidence.
 
 ## Changes verified
 

@@ -8,11 +8,11 @@
 - [x] Two Black Pyramid pilots and one theme pilot.
 - [ ] Re-run package/tool/geometry tests in holder and render demo; record actual evidence.
 
-## Phase 1 — geometry correctness (in progress)
+## Phase 1 — geometry correctness (release candidate)
 - [x] Explicit wall/door opening semantics, optional units, per-feature source spans and review confidence.
 - [x] Label collision checks and intentionally invalid orientation/metadata fixtures.
-- [x] Floor union/holes for SVG mask rendering, robust overlap/hole validation, and door-to-wall interval attachment/orientation. Exact area booleans remain optional Shapely.
-- [x] Explicit adjacency and traversable links separate from clue dependencies; do not assume all areas reachable.
+- [x] Floor union/holes for SVG winding-rule rendering, Shapely-backed exact union validation, robust overlap/hole validation, and door-to-wall interval attachment/orientation.
+- [x] Explicit adjacency and traversable links separate from clue dependencies, plus Shapely-backed physical door adjacency; do not assume all areas reachable.
 - [x] Synthetic fixtures for overlapping, holed, architectural, disconnected/link-separated and calibrated-grid geometry; reconstruction review remains source-specific.
 - Acceptance: stable geometry hash; verified source/render correspondence, no unintended openings or overlaps; intentional invalid fixtures rejected. No VTT claim without review.
 

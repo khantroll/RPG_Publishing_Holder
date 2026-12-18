@@ -137,6 +137,8 @@
           "wall_id": {"type": "string", "minLength": 1},
           "offset": {"type": "number", "minimum": 0},
           "width": {"type": "number", "exclusiveMinimum": 0},
+          "type": {"enum": ["single", "double", "secret"]},
+          "state": {"enum": ["open", "closed", "locked"]},
           "orientation": {"type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 360},
           "opening": {"enum": ["single", "double", "locked", "secret"]},
           "provenance": {"$ref": "#/$defs/provenance"}

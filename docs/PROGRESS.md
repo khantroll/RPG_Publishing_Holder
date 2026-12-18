@@ -73,3 +73,10 @@
 - PNG generation now creates canonical SVG first, using CairoSVG when available and a documented Pillow fallback otherwise. Schema/runtime parity and deep-copy theme invariance are tested.
 - Synthetic geometry tests: 22/22 passed. Private Floor 1 draft validates and was regenerated into `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v03-beta` without modifying the prior milestone. Visual side-by-side inspection completed locally.
 - Remaining limitations: Floor 1 source ambiguity remains; CairoSVG and Shapely were unavailable; package symlink security test still requires Windows symlink privilege. Next action: independent Beta review, then commit/push only code, tests, docs and non-sensitive evaluation evidence.
+
+## 2026-12-17 — v0.3 Release Candidate
+- Added `requirements-rc.txt` and repository-local `.venv-rc` with Python 3.14.2, Shapely 2.2.0, CairoSVG 2.9.1, Pillow 12.3.0 and jsonschema 4.26.0; system Python was not changed.
+- Replaced backend-sensitive SVG masks with nonzero-winding clip paths for union/hole rendering. Added Shapely-backed exact union validation, door type/state/width rendering, independent wall openings, physical adjacency checks, and boundary/overlap negative tests.
+- Updated the package symlink-escape test to use a Windows junction fallback when symlink privilege is unavailable; security coverage now passes without skipping.
+- RC validation: geometry 27/27, RPG tools 5/5, package tests 9/9. Private Floor 1 regenerated under `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v03-rc` using CairoSVG, with side-by-side comparison, validation report, source uncertainty report and manifest.
+- Next action: independent RC review and final release decision. Do not begin Floors 2–4, player maps or VTT exports.

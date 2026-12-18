@@ -1,0 +1,5 @@
+# Isolated v0.3 release-candidate validation environment; install with `python -m pip install -r requirements-rc.txt`.
+Shapely>=2.0,<3
+CairoSVG>=2.7,<3
+Pillow>=12,<13
+jsonschema>=4,<5

@@ -6,10 +6,10 @@ Shapely and call ``union_regions``; without it they should use the renderer's
 deterministic union mask and must not claim exact CAD/navigation semantics.
 """
 try:
-    from shapely.geometry import Polygon
+    from shapely.geometry import Point, Polygon
     from shapely.ops import unary_union
 except ImportError:  # pragma: no cover - environment-dependent
-    Polygon = None
+    Point = Polygon = None
     unary_union = None
 
 
@@ -23,8 +23,13 @@ def union_regions(map_data):
         raise RuntimeError('Exact polygon union requires optional Shapely; SVG mask union remains available')
     geometries = []
     for region in map_data['regions']:
-        if region['kind'] != 'polygon':
-            raise ValueError('Exact union currently supports polygon regions only')
-        holes = region.get('holes', [])
-        geometries.append(Polygon(region['points'], holes))
-    return unary_union(geometries)
+        if region['kind'] == 'polygon':
+            geometries.append(Polygon(region['points'], region.get('holes', [])))
+        elif region['kind'] == 'circle':
+            geometries.append(Point(region['center']).buffer(region['radius'], quad_segs=32))
+        else:
+            raise ValueError('Unsupported region kind')
+    result = unary_union(geometries)
+    if not result.is_valid:
+        raise ValueError('Invalid polygon union')
+    return result
