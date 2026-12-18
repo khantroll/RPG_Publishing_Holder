@@ -3,3 +3,5 @@ Shapely>=2.0,<3
 CairoSVG>=2.7,<3
 Pillow>=12,<13
 jsonschema>=4,<5
+WeasyPrint>=62,<70
+PyMuPDF>=1.24,<2

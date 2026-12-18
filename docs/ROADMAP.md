@@ -27,11 +27,11 @@
 - [x] Reopen complete ASCII maps and descriptions, verify hash; preserve source-grid JSON/SVG traces privately.
 - [ ] Resolve Floor 1 door orientations, room 8 boundary, unlabeled detail glyphs, scale; reconcile 4/26/29 and marker 16 without inventing answers.
 - [x] Trace source-grid locations for Floors 2–4 and all recovered inn maps; record confirmed/inferred/unresolved geometry.
-- [x] Generate referee map collection in classic blue, mono, parchment and technical styles, with source-grid evidence beside inferred canonical JSON.
+- [x] Generate referee map collection in classic blue, mono, parchment and technical styles from polygonized recovered wall traces, with source-grid evidence beside canonical JSON.
 - Acceptance: every door, region and marker reviewed against source; unresolved issues documented, no certified topology if ambiguous. v0.5 source-fidelity report records the remaining review gates.
 
 ## Phase 4 — publication and play aids
-- [x] Preserve the complete source text and author attribution in three private edition proofs; additions are marked editorial or reconstructed.
+- [x] Preserve the complete source text and author attribution in three private searchable HTML/PDF edition proofs; additions are marked editorial or reconstructed.
 - [ ] Reusable semantic module parser/generator: read-aloud, DM notes, trap/treasure, stat blocks, tables, handouts, timelines, references, quick sheets.
 - [ ] Full adventure state validation: keys, consumable clues, gates, routes, softlocks; report contradictions rather than rewrite.
 - [ ] Verify source fidelity, navigation, clue accuracy, spoiler separation and legibility. Expand edition templates only with rules provenance.

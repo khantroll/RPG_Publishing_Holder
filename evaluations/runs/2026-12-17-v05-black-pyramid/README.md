@@ -6,11 +6,11 @@ The verified private publishing ZIP supplied source-grid JSON/SVG traces for Pyr
 
 - Source manuscript SHA-256: `a1c422ab23af901f69ff6e60b87fa13299f8c568c85b3042b13130ba02f26fd9`.
 - Source-grid traces are retained as the strongest map evidence.
-- Polygonal canonical JSON for Floors 2–4 and inn maps is generated as inferred review geometry around confirmed source labels/glyphs. It does not claim complete walls, scale, navigation, physical adjacency or player-map safety.
+- Canonical floor JSON is polygonized from the recovered pilot SVG wall networks and retains explicit traced walls. Room semantics, physical scale, navigation, physical adjacency and player-map safety remain unresolved where source evidence is insufficient.
 - The private source-fidelity report lists unresolved room, door, glyph, scale and topology questions, including Floor 1 and inter-floor links.
 
 ## Validation
 
-Repository-local `.venv-rc`: geometry/collection tests 36/36, RPG tool tests 5/5, package tests 9/9, all eight private canonical maps validated, compilation and `git diff --check` passed.
+Repository-local `.venv-rc`: geometry/collection tests 37/37, RPG tool tests 5/5, package tests 9/9, four floor canonical maps validated, compilation and `git diff --check` passed. Private edition PDFs were text-extracted with PyMuPDF and inspected at print-size page dimensions.
 
 Private outputs are under `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v05-complete-black-pyramid` and are recorded in its manifest. Three PDFs preserve the complete source text and author attribution, with additions marked as editorial or reconstructed.

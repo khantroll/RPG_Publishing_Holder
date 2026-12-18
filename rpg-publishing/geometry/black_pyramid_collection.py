@@ -7,6 +7,9 @@ all wall intervals, room extents, scale or topology.
 import argparse, copy, json, re, zipfile
 from pathlib import Path
 
+from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import polygonize, unary_union
+
 from cartography import render, THEMES
 from render_png import rasterize
 import cairosvg
@@ -72,6 +75,58 @@ def inferred_map(raw, floor):
                      'No missing wall, room boundary or connection was silently promoted to confirmed geometry.']}
 
 
+def traced_map(raw, source_svg, floor):
+    """Polygonize the recovered wall trace and attach source door glyphs."""
+    view = re.search(r'viewBox="0 0 ([0-9.]+) ([0-9.]+)"', source_svg)
+    sx = float(view.group(1)) / 24 if view else raw['width']
+    sy = float(view.group(2)) / 24 if view else raw['height']
+    line_re = re.compile(r'<path d="M\s*([0-9.\-]+)\s+([0-9.\-]+)\s+L\s*([0-9.\-]+)\s+([0-9.\-]+)"[^>]*stroke-width="3\.2"')
+    segments=[]
+    for match in line_re.finditer(source_svg):
+        a=[float(match.group(1))/24,float(match.group(2))/24]
+        b=[float(match.group(3))/24,float(match.group(4))/24]
+        segments.append((a,b))
+    merged=unary_union([LineString([a,b]) for a,b in segments])
+    regions=[]
+    for index, poly in enumerate(polygonize(merged),1):
+        if poly.area < .01: continue
+        coords=[[round(x,4),round(y,4)] for x,y in poly.exterior.coords[:-1]]
+        holes=[[[round(x,4),round(y,4)] for x,y in ring.coords[:-1]] for ring in poly.interiors]
+        region={'id':f'traced-region-{index}','kind':'polygon','points':coords,
+                'provenance':{'confidence':'inferred','source_span':f'Floor {floor} recovered SVG wall trace',
+                'note':'Polygon is produced by polygonizing the recovered wall network; room semantics remain source-keyed.'}}
+        if holes: region['holes']=holes
+        regions.append(region)
+    walls=[]
+    for index,(a,b) in enumerate(segments,1):
+        walls.append({'id':f'wall-{index}','from':a,'to':b,
+                      'provenance':{'confidence':'inferred','source_span':f'Floor {floor} recovered SVG wall trace'}})
+    labels=[]; doors=[]; features=[]
+    for y,row in enumerate(raw['rows']):
+        for x,char in enumerate(row):
+            at=[round(x+2,3),round(y+1.5,3)]
+            if char in r'\\=s':
+                nearest=None
+                for wall in walls:
+                    a,b=wall['from'],wall['to']; line=LineString([a,b]); distance=line.distance(Point(at)); projected=line.project(Point(at)); length=line.length
+                    if projected >= .25 and projected <= length-.25 and (nearest is None or distance<nearest[0]): nearest=(distance,wall,projected,length)
+                door={'at':at,'orientation':90 if char!='=' else 0,'type':'secret' if char=='s' else ('double' if char=='=' else 'single'),'state':'closed',
+                      'provenance':{'confidence':'confirmed','source_span':f'Floor {floor} ASCII row {y+1}, column {x+1}'}}
+                if nearest and nearest[0] < .75:
+                    wall=nearest[1]; a,b=wall['from'],wall['to']; length=nearest[3]; projected=nearest[2]
+                    door.update({'wall_id':wall['id'],'offset':round(projected,4),'width':.5})
+                    tangent=__import__('math').degrees(__import__('math').atan2(b[1]-a[1],b[0]-a[0])) % 180; door['orientation']=round((tangent+90)%180,4)
+                doors.append(door)
+            elif char.isalpha() and char != 's':
+                features.append({'kind':'marker','at':at,'label':char,'provenance':{'confidence':'confirmed','source_span':f'Floor {floor} ASCII row {y+1}, column {x+1}'}})
+    for label in raw.get('labels',[]): labels.append({'text':str(label['id']),'at':[label['x']+2,label['y']+1.5], 'provenance':{'confidence':'confirmed','source_span':f'ASCII label {label["id"]}'}})
+    return {'schema_version':1,'id':f'black-pyramid-floor-{floor}','title':f'Black Pyramid — Floor {floor} (traced reconstruction)','status':'draft',
+            'source':f'Verified recovered SVG/ASCII source for floor-{floor}','source_sha256':raw.get('source_sha256'),'width':sx,'height':sy,'grid':1,'scale':None,
+            'provenance':{'confidence':'inferred','source_span':'Appendix 4 ASCII map and recovered pilot SVG','note':'Wall network is traced from recovered vector evidence; room semantics and unresolved source details remain separately marked.'},
+            'regions':regions,'walls':walls,'doors':doors,'features':features,'labels':labels,
+            'notes':['Referee-only; source-grid appendix retained.','Polygonized floor regions are not player-safe or navigation-certified.']}
+
+
 def extract(zip_path, output):
     output.mkdir(parents=True, exist_ok=True)
     maps_dir = output/'maps'; maps_dir.mkdir(exist_ok=True)
@@ -81,11 +136,13 @@ def extract(zip_path, output):
         for floor in range(1,5):
             raw = json.loads(archive.read(f'maps/floor-{floor}.json'))
             (maps_dir/f'floor-{floor}-source-grid.json').write_text(json.dumps(raw,indent=2)+'\n',encoding='utf-8')
-            (maps_dir/f'floor-{floor}.json').write_text(json.dumps(inferred_map(raw,floor),indent=2)+'\n',encoding='utf-8')
+            source_svg_text = archive.read(f'maps/floor-{floor}-classic.svg').decode('utf-8')
+            (maps_dir/f'floor-{floor}.json').write_text(json.dumps(traced_map(raw,source_svg_text,floor),indent=2)+'\n',encoding='utf-8')
             for theme in ('classic-blue','monochrome','parchment','technical'):
-                svg = render(inferred_map(raw,floor),theme)
+                traced = traced_map(raw, source_svg_text, floor)
+                svg = render(traced,theme)
                 (maps_dir/f'floor-{floor}-{theme}.svg').write_text(svg,encoding='utf-8')
-                (maps_dir/f'floor-{floor}-{theme}.png').write_bytes(rasterize(inferred_map(raw,floor),theme,2))
+                (maps_dir/f'floor-{floor}-{theme}.png').write_bytes(rasterize(traced,theme,2))
                 source_name = f'maps/floor-{floor}-mono.svg' if theme == 'monochrome' else f'maps/floor-{floor}-classic.svg'
                 source_svg = _style_source_svg(archive.read(source_name).decode('utf-8'), theme)
                 source_path = maps_dir/f'source-grid-floor-{floor}-{theme}.svg'

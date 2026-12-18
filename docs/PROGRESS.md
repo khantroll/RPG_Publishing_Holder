@@ -100,3 +100,9 @@
 - Added reusable `black_pyramid_collection.py` and `publish_black_pyramid.py` tooling. Source text and source-grid traces remain private; only code/tests/non-sensitive documentation are committed.
 - Canonical polygon maps for Floors 2–4 and inns are explicitly inferred review placeholders around confirmed keyed labels and glyph locations. They are not certified architectural reconstructions. Floor 1 ambiguities, physical scale, wall attachment and inter-floor topology remain documented in the private source-fidelity report.
 - Validation: geometry/collection tests 36/36, RPG tools 5/5, package tests 9/9, all 8 private canonical maps validated, Python compilation and diff check passed. Private milestone: `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v05-complete-black-pyramid`.
+
+## 2026-12-17 — v0.5.1 integration correction
+- Replaced the v0.5 rectangular review placeholders in the floor collection with polygonized wall networks traced from the recovered pilot SVGs; source-grid JSON/SVG remains preserved as evidence appendices.
+- Canonical floor SVG/PNG output now uses the traced geometry engine. Door glyphs attach only when their width interval lies within a wall segment; otherwise they remain explicitly unresolved.
+- Replaced Pillow publication-page generation with editable HTML/CSS and a searchable PDF pipeline. The isolated environment includes WeasyPrint and PyMuPDF; this Windows host lacks WeasyPrint's native GTK libraries, so the local proof build used Chrome's headless vector PDF backend and PyMuPDF TOCs/text extraction.
+- Validation: collection geometry 37/37; four floor maps validate; three private editions are 33-page searchable PDFs with three bookmarks and embedded fonts. Source extraction comparison is recorded in `pdf-validation.json`; source uncertainty and physical/navigation limitations remain documented.
