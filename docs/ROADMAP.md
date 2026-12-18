@@ -8,8 +8,9 @@
 - [x] Two Black Pyramid pilots and one theme pilot.
 - [ ] Re-run package/tool/geometry tests in holder and render demo; record actual evidence.
 
-## Phase 1 — geometry correctness (next)
-- [ ] Explicit wall/door opening semantics, units, calibrated scale/grid origin, per-feature source spans and review confidence.
+## Phase 1 — geometry correctness (in progress)
+- [x] Explicit wall/door opening semantics, optional units, per-feature source spans and review confidence.
+- [x] Label collision checks and intentionally invalid orientation/metadata fixtures.
 - [ ] Floor union/holes, supported curves, robust overlaps/intersections, door-to-wall attachment and orientation.
 - [ ] Adjacency and traversable links separate from clue dependencies, continuity and collision checks; do not assume all areas reachable.
 - [ ] Label placement and reconstruction review; fixtures for orthogonal, circular, diagonal, disconnected, overlapping and secret areas.

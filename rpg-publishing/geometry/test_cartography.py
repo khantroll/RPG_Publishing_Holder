@@ -32,4 +32,32 @@ class GeometryTests(unittest.TestCase):
     def test_unknown_symbol(self):
         m=fixture();m['features'][0]['kind']='invalid'
         with self.assertRaises(ValueError):validate(m)
+    def test_door_orientation_and_provenance(self):
+        m=fixture(); m['doors']=[{'at':[7,2.5],'orientation':90,'opening':'single',
+            'provenance':{'confidence':'inferred','source_span':'fixture door'}}]
+        self.assertTrue(validate(m))
+        self.assertIn('>D</text>', render(m))
+
+    def test_invalid_door_orientation(self):
+        m=fixture(); m['doors']=[{'at':[7,2.5],'orientation':360}]
+        with self.assertRaises(ValueError): validate(m)
+
+    def test_colliding_labels(self):
+        m=fixture(); m['labels'][1]['at']=m['labels'][0]['at']
+        with self.assertRaises(ValueError): validate(m)
+
+    def test_structured_wall_and_scale(self):
+        m=fixture(); m['walls']=[{'from':[7,2],'to':[7,3],
+            'provenance':{'confidence':'confirmed'}}]
+        m['scale']={'units_per_grid':5,'unit':'feet'}
+        self.assertTrue(validate(m))
+
+    def test_themes_keep_all_authoritative_feature_coordinates(self):
+        m=fixture(); expected=(m['regions'],m['walls'],m['features'],m['labels'])
+        for t in THEMES:
+            render(m,t)
+            self.assertEqual((m['regions'],m['walls'],m['features'],m['labels']), expected)
+
+    def test_missing_fields_are_validation_errors(self):
+        with self.assertRaises(ValueError): validate({'schema_version':1})
 if __name__=='__main__':unittest.main()

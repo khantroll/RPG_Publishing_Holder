@@ -1,12 +1,13 @@
-# Geometric cartography preview 0.2
+# Geometric cartography preview 0.3
 
-This optional standard-library renderer is a second path, not a replacement for the existing source-glyph importer. Its canonical map JSON records polygon/circle regions, explicit wall segments, positioned semantic symbols and room labels. Coordinates are drawing units. Source and draft/reviewed status are mandatory; a status string does not establish physical scale, topology, or actual human approval. All outputs are referee-only.
+This optional renderer is a second path, not a replacement for the existing source-glyph importer. Its canonical map JSON records polygon/circle regions, explicit wall segments, door openings and orientations, positioned semantic symbols and room labels. Coordinates are drawing units unless a `scale` object is explicitly present. Per-element provenance uses `confirmed`, `inferred` or `unresolved`; a status string does not establish physical scale, topology, or actual human approval. All outputs are referee-only.
 
 ## Run
 
 ```sh
 python rpg-publishing/geometry/demo.py output/maps
 python rpg-publishing/geometry/cartography.py output/maps/synthetic.json output/map.svg --theme classic-blue
+python rpg-publishing/geometry/render_png.py output/maps/synthetic.json output/map.png classic-blue
 python -m unittest discover -s rpg-publishing/geometry -v
 ```
 
@@ -20,6 +21,7 @@ themes.json maps names to background, walkable fill, ink, grid color and texture
 
 - Classic blue visual target: white continuous walkable areas, solid blue surrounding mass, fine clipped grid, clear room numbers, standard door icons, circular rooms, diagonal corridors, legend and page integration. Current proof covers those first seven visually, with page integration pending.
 - Style extensions: richer theme-specific stroke widths/symbol variants, true crosshatching, aged parchment textures, modern illustrated terrain and lighting. Current themes are simple vector presets.
-- Geometry: region union, openings/holes, arbitrary curves, adjacency, wall/door junction and label placement checks, calibrated scale, per-feature source spans and independent reconstruction review. Polygon/circle primitives are not a CAD or navigation engine.
+- Geometry: region union semantics, openings/holes, arbitrary curves, adjacency, wall/door junction checks, calibrated scale, and independent reconstruction review remain limited. Polygon/circle primitives are not a CAD or navigation engine; `union_group` is a semantic grouping, not a polygon boolean operation.
+- PNG previews use optional local Pillow; SVG generation and validation remain dependency-free.
 - Player maps and VTT: require explicit approved visibility masks, secret topology handling, scale and target-specific import tests. This renderer intentionally provides neither. Do not treat draft geometry or drawing grid as playable.
 - Native agent trials and independent map accuracy tests pending. SVG uses no network or external assets. PNG rendering, if desired, uses a separate local SVG renderer.

@@ -56,6 +56,14 @@
                   }
                 },
                 "minItems": 3
+              },
+              "holes": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+                }
               }
             },
             "required": [
@@ -94,19 +102,44 @@
     "walls": {
       "type": "array",
       "items": {
-        "type": "array",
-        "minItems": 2,
-        "maxItems": 2,
-        "items": {
-          "type": "array",
-          "minItems": 2,
-          "maxItems": 2,
-          "items": {
-            "type": "number"
+        "oneOf": [
+          {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "from": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+              "to": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+              "provenance": {"$ref": "#/$defs/provenance"}
+            },
+            "required": ["from", "to"]
           }
-        }
+        ]
       }
     },
+    "doors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+          "orientation": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+          "opening": {"enum": ["single", "double", "locked", "secret"]},
+          "provenance": {"$ref": "#/$defs/provenance"}
+        },
+        "required": ["at"]
+      }
+    },
+    "scale": {
+      "type": "object",
+      "properties": {"units_per_grid": {"type": "number", "exclusiveMinimum": 0}, "unit": {"type": "string", "minLength": 1}},
+      "required": ["units_per_grid", "unit"]
+    },
+    "provenance": {"$ref": "#/$defs/provenance"},
     "features": {
       "type": "array",
       "items": {
@@ -174,6 +207,17 @@
           "at"
         ]
       }
+    }
+  },
+  "$defs": {
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "source_span": {"type": "string"},
+        "confidence": {"enum": ["confirmed", "inferred", "unresolved"]},
+        "note": {"type": "string"}
+      },
+      "additionalProperties": false
     }
   },
   "required": [

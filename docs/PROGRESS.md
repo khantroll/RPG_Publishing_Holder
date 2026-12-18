@@ -55,3 +55,10 @@
 - Replica: 59 of 59 files matched by SHA-256 on the server (one needed a manual rescan to be picked up). A new independent copy on a second workstation drive matched. Private manifest, inventory and ZIP content list updated; earlier versions kept.
 - Changed paths: docs/PROGRESS.md, docs/ROADMAP.md. No code changed; recovered scripts not run; tests not run. Private files are not in Git.
 - Next: ROADMAP Phase 0 test re-run, then Phase 1 geometry correctness.
+
+## 2026-12-17 — v0.3 geometry milestone draft
+- Baseline in holder: Python 3.14.2; geometry tests 8/8, RPG tool tests 5/5, package tests 8/9 with the Windows symlink test blocked by WinError 1314. Synthetic demo reproduced hash `53b7aa293b7c24770fba1a2e6231dd90f814cb87b9059b1ac9ed21f1c98162b1`.
+- Changed paths: `rpg-publishing/geometry/cartography.py`, `rpg-publishing/geometry/test_cartography.py`, `rpg-publishing/geometry/render_png.py`, `rpg-publishing/schemas/geometric-map.schema.json`, `rpg-publishing/geometry/README.md`, `docs/ROADMAP.md`.
+- Added private artifact `artifacts/milestones/floor-1/black-pyramid-floor-1.json`, three SVGs, three PNGs and a side-by-side preview. Draft geometry hash: `42af94a1908726db28b1fa78217583619f4a25f06d6d8fd90f8d777f032555fd`.
+- The Floor 1 map is explicitly inferred/referee-only. Room extents and door orientations are unresolved; no physical scale or player/VTT safety is claimed. PNGs were rendered with local Pillow 12.3.0; SVGs use the deterministic renderer.
+- Checks run: geometry 14/14 after review fixes, private Floor 1 validation pass, SVG generation pass, PNG generation pass and visual inspection of classic-blue/parchment/side-by-side output. Independent review completed; findings on schema predicates and topology remain documented limitations. Source commit: the final commit on `main` for this entry (see `git log --oneline`).

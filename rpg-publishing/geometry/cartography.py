@@ -12,9 +12,38 @@ def digest(data):
 def number(x):
     return type(x) in (int,float) and math.isfinite(x)
 
-def validate(m):
+def _provenance(value, field):
+    if value is None:
+        return
+    if not isinstance(value, dict):
+        raise ValueError(f'{field} provenance must be an object')
+    if 'confidence' in value and value['confidence'] not in ('confirmed', 'inferred', 'unresolved'):
+        raise ValueError(f'{field} has invalid confidence')
+    if 'source_span' in value and not isinstance(value['source_span'], str):
+        raise ValueError(f'{field} source_span must be text')
+
+
+def _segment(item, name='wall'):
+    if isinstance(item, dict):
+        points = item.get('from'), item.get('to')
+    else:
+        points = item if len(item) == 2 else (None, None)
+    if points[0] is None or points[1] is None:
+        raise ValueError(f'Invalid {name} segment')
+    return points
+
+
+def _orientation(value):
+    if value is not None and (not number(value) or not 0 <= value < 360):
+        raise ValueError('Invalid orientation')
+
+
+def validate(m, check_label_collisions=True):
+    if not isinstance(m, dict): raise ValueError('Map must be an object')
     if m.get('schema_version')!=1 or m.get('status') not in ('draft','reviewed') or not m.get('source'):
         raise ValueError('Version, status and source required')
+    for key in ('width', 'height', 'grid', 'regions', 'walls', 'features', 'labels'):
+        if key not in m: raise ValueError(f'Missing map field: {key}')
     w,h,g=m['width'],m['height'],m['grid']
     if not all(number(v) and v>0 for v in (w,h,g)) or max(w,h)>1000 or g<.25: raise ValueError('Invalid map dimensions/grid')
     def point(p):
@@ -34,22 +63,53 @@ def validate(m):
                 if j>i+1 and not(i==0 and j==len(edges)-1) and intersects(a,b,c,d): raise ValueError('Self-intersecting polygon')
     if not m['regions']: raise ValueError('No floor regions')
     for r in m['regions']:
-        if r['kind']=='polygon': polygon(r['points'])
+        if not isinstance(r, dict) or 'kind' not in r: raise ValueError('Invalid region')
+        _provenance(r.get('provenance'), 'Region')
+        if r['kind']=='polygon':
+            polygon(r['points'])
+            for hole in r.get('holes', []): polygon(hole)
         elif r['kind']=='circle':
             point(r['center']); x,y=r['center']; rad=r['radius']
             if not number(rad) or not 0<rad<=min(x,y,w-x,h-y): raise ValueError('Invalid circle')
         else: raise ValueError('Unknown region')
-    for a,b in m['walls']:
+    for wall in m['walls']:
+        a,b = _segment(wall)
         point(a);point(b)
         if a==b: raise ValueError('Zero-length wall')
+        _provenance(wall.get('provenance') if isinstance(wall, dict) else None, 'Wall')
+    for door in m.get('doors', []):
+        if not isinstance(door, dict) or 'at' not in door: raise ValueError('Invalid door')
+        point(door['at']); _orientation(door.get('orientation'))
+        if door.get('opening') not in (None, 'single', 'double', 'locked', 'secret'):
+            raise ValueError('Invalid door opening')
+        _provenance(door.get('provenance'), 'Door')
     for f in m['features']:
+        if not isinstance(f, dict) or 'kind' not in f or 'at' not in f: raise ValueError('Invalid feature')
         point(f['at'])
         if f['kind'] not in SYMBOLS or not number(f.get('angle',0)): raise ValueError('Invalid feature')
+        _provenance(f.get('provenance'), 'Feature')
     ids=[]
     for label in m['labels']:
+        if not isinstance(label, dict) or 'at' not in label or 'text' not in label: raise ValueError('Invalid label')
         point(label['at']); ids.append(label['text'])
         if not isinstance(label['text'],str) or not label['text'].strip(): raise ValueError('Empty label')
+        _provenance(label.get('provenance'), 'Label')
+        if 'collision_radius' in label and (not number(label['collision_radius']) or label['collision_radius'] <= 0):
+            raise ValueError('Invalid label collision radius')
     if len(set(ids))!=len(ids): raise ValueError('Duplicate label')
+    if check_label_collisions:
+        labels = [(l['at'], l.get('collision_radius', .45), l['text']) for l in m['labels']]
+        for i, (a, ar, _) in enumerate(labels):
+            for b, br, _ in labels[i + 1:]:
+                if math.dist(a, b) < ar + br:
+                    raise ValueError('Colliding labels')
+    scale = m.get('scale')
+    if scale is not None:
+        if not isinstance(scale, dict) or not number(scale.get('units_per_grid')) or scale['units_per_grid'] <= 0:
+            raise ValueError('Invalid physical scale')
+        if not isinstance(scale.get('unit'), str) or not scale['unit'].strip():
+            raise ValueError('Scale unit required')
+    if m.get('provenance') is not None: _provenance(m['provenance'], 'Map')
     return True
 
 def render(m,theme='classic-blue',legend=True):
@@ -67,8 +127,13 @@ def render(m,theme='classic-blue',legend=True):
     if theme != "classic-blue": out.append(f'<g fill="{floor}" stroke="{ink}" stroke-width="4" stroke-linejoin="round">{shapes}</g>')
     out.extend([f'<g fill="{floor}">{shapes}</g>',f'<rect width="{W}" height="{H}" fill="url(#grid)" clip-path="url(#floor)"/>'])
     if texture=='paper': out.append(f'<rect width="{W}" height="{H}" fill="url(#paper)"/>')
-    for a,b in m['walls']:
+    for wall in m['walls']:
+        a,b = _segment(wall)
         x,y=xy(a); u,v=xy(b);out.append(f'<path d="M{x} {y} L{u} {v}" stroke="{ink}" stroke-width="{3 if theme=="classic-blue" else 4}" stroke-linecap="square"/>')
+    for door in m.get('doors', []):
+        x, y = xy(door['at']); angle = door.get('orientation', 0)
+        opening = {'single': 'D', 'double': 'DD', 'locked': 'L', 'secret': 'S', None: 'D'}[door.get('opening')]
+        out.append(f'<g transform="translate({x} {y}) rotate({angle})" fill="{floor}" stroke="{ink}" stroke-width="1.5"><rect x="-7" y="-3" width="14" height="6"/><text x="0" y="3" text-anchor="middle" font-size="6" fill="{ink}" stroke="none">{opening}</text></g>')
     def symbol(kind,x,y,angle=0): return f'<g transform="translate({x} {y}) rotate({angle})" color="{ink}" stroke="{ink}" stroke-width="1.5" fill="{floor}" stroke-linejoin="round">{SYMBOLS[kind]}</g>'
     for f in m['features']:
         x,y=xy(f['at']);out.append(symbol(f['kind'],x,y,f.get('angle',0)))
