@@ -89,3 +89,8 @@
 - Private milestone artifacts are under `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v04-style-engine`, preserving prior milestones. Synthetic geometry hash: `42b64d103d8458d97f21e760868c82eae9f4f21de025f751af9d0e2fb148cf68`; Floor 1 draft hash: `42af94a1908726db28b1fa78217583619f4a25f06d6d8fd90f8d777f032555fd`.
 - Visual review found all four styles render the same Floor 1 geometry; source uncertainty and physical/navigation adjacency limitations remain documented. No additional floors, player maps or VTT exports were started.
 - Follow-up review corrections: holes now retain subtractive winding, door symbols align along wall openings, scale bars convert physical units through `units_per_grid`, north arrows require explicit orientation evidence, and old-school hatching uses two directions. Focused geometry coverage is now 33/33; private v0.4 renders and manifest were regenerated from the follow-up source.
+
+## 2026-12-17 — v0.4.1 visual refinement
+- Removed theme polygon-outline seams so explicit architectural walls remain consistent, tightened grid and wall weights, improved title/legend composition, and added graphical door legend entries.
+- Added deterministic CairoSVG pixel-regression coverage for all four styles and a proof renderer producing letter/A4 PDFs. Regenerated full-resolution individual maps, comparison sheets and print proofs for synthetic and private Floor 1 artifacts.
+- Validation: geometry 34/34, RPG tools 5/5, package tests 9/9, diff check clean. Evaluation: `evaluations/runs/2026-12-17-v041-visual-refinement/README.md`. No remaining Black Pyramid floors, player maps or VTT exports were started.

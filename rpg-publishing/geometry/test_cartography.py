@@ -1,4 +1,5 @@
 import copy, json, unittest, xml.etree.ElementTree as ET
+from io import BytesIO
 from pathlib import Path
 from cartography import THEMES, SYMBOLS, adjacency, normalize_winding, physically_validated_adjacency, render, validate, digest
 from demo import fixture
@@ -154,6 +155,15 @@ class GeometryTests(unittest.TestCase):
 
     def test_crosshatch_has_two_directions(self):
         self.assertIn('M0 8 L8 0 M0 0 L8 8', render(fixture(), 'old-school-ink'))
+
+    def test_pixel_render_is_deterministic_across_repeated_rasterization(self):
+        import cairosvg
+        from PIL import Image, ImageChops
+        for theme in ('classic-blue', 'monochrome', 'parchment', 'technical'):
+            first = Image.open(BytesIO(cairosvg.svg2png(bytestring=render(fixture(), theme).encode()))).convert('RGBA')
+            second = Image.open(BytesIO(cairosvg.svg2png(bytestring=render(fixture(), theme).encode()))).convert('RGBA')
+            self.assertEqual(first.size, second.size)
+            self.assertIsNone(ImageChops.difference(first, second).getbbox(), theme)
 
     def test_optional_exact_union_is_explicit(self):
         from boolean import available, union_regions

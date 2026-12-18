@@ -1,28 +1,28 @@
 {
   "classic-blue": {
     "background": "#2f7897", "floor": "#ffffff", "ink": "#2f7897", "grid": "#9fc5d1",
-    "wall_width": 3.2, "outline_width": 0, "grid_width": 0.65, "grid_visible": true,
+    "wall_width": 3.4, "outline_width": 0, "grid_width": 0.55, "grid_visible": true,
     "grid_opacity": 1, "texture": "solid", "label_family": "Georgia, serif", "label_size": 17,
     "label_weight": "bold", "border": true, "legend_fill": "#ffffff", "legend_header": "#2f7897",
     "north_color": "#2f7897", "symbol_scale": 1.0, "symbol_variant": "classic"
   },
   "monochrome": {
     "background": "#e1dfda", "floor": "#ffffff", "ink": "#202020", "grid": "#c6c6c6",
-    "wall_width": 4.0, "outline_width": 1.5, "grid_width": 0.55, "grid_visible": true,
+    "wall_width": 4.0, "outline_width": 0, "grid_width": 0.45, "grid_visible": true,
     "grid_opacity": 0.9, "texture": "hatch", "label_family": "Georgia, serif", "label_size": 17,
     "label_weight": "bold", "border": true, "legend_fill": "#ffffff", "legend_header": "#202020",
     "north_color": "#202020", "symbol_scale": 1.0, "symbol_variant": "mono"
   },
   "parchment": {
     "background": "#b79a6e", "floor": "#f2e2bf", "ink": "#694c2f", "grid": "#c7ae86",
-    "wall_width": 4.2, "outline_width": 1.2, "grid_width": 0.55, "grid_visible": true,
+    "wall_width": 4.2, "outline_width": 0, "grid_width": 0.45, "grid_visible": true,
     "grid_opacity": 0.72, "texture": "paper", "label_family": "Georgia, serif", "label_size": 17,
     "label_weight": "bold", "border": true, "legend_fill": "#f2e2bf", "legend_header": "#694c2f",
     "north_color": "#694c2f", "symbol_scale": 1.0, "symbol_variant": "parchment"
   },
   "technical": {
     "background": "#102f43", "floor": "#dcecf0", "ink": "#153f58", "grid": "#6fabbc",
-    "wall_width": 2.2, "outline_width": 1.0, "grid_width": 0.5, "grid_visible": true,
+    "wall_width": 2.4, "outline_width": 0, "grid_width": 0.4, "grid_visible": true,
     "grid_opacity": 0.8, "texture": "technical", "label_family": "Arial, sans-serif", "label_size": 15,
     "label_weight": "bold", "border": true, "legend_fill": "#dcecf0", "legend_header": "#153f58",
     "north_color": "#dcecf0", "symbol_scale": 0.9, "symbol_variant": "technical"

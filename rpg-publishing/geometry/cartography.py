@@ -293,7 +293,7 @@ def render(m, theme='classic-blue', legend=True):
     indicators = int(bool(presentation.get('north_arrow'))) + int(bool(presentation.get('scale_bar')))
     items = kinds + [f'door: {a} ({b})' for a, b in door_legend]
     W = w*s + 2*pad; H = h*s + 2*pad; cols = max(1, int(W // 150)); rows = math.ceil(len(items) / cols) if items else 0
-    extra = (50 + rows*30 + indicators*24) if legend else 0
+    extra = (44 + rows*26 + indicators*20) if legend else 0
     def xy(p): return (pad+p[0]*s, pad+p[1]*s)
     def shape(r):
         if r['kind'] == 'circle':
@@ -351,7 +351,13 @@ def render(m, theme='classic-blue', legend=True):
             if i < len(kinds):
                 out.append(symbol(kinds[i], x, y)); out.append(f'<text x="{x+20}" y="{y+4}" font-family="Arial" font-size="10" fill="{ink}">{esc(kinds[i].replace("-", " "))}</text>')
             else:
-                out.append(f'<text x="{x}" y="{y+4}" font-family="Arial" font-size="10" fill="{ink}">{esc(item)}</text>')
+                door_type, door_state = door_legend[i-len(kinds)]
+                door_width = 14 if door_type == 'single' else 20
+                door_dash = ' stroke-dasharray="2,2"' if door_state == 'open' else ''
+                lock_mark = '<circle cx="0" cy="0" r="1.5" fill="currentColor" stroke="none"/>' if door_state == 'locked' else ''
+                secret_mark = '<path d="M-3 0 L0 -3 L3 0 L0 3 Z" fill="none"/>' if door_type == 'secret' else ''
+                out.append(f'<g transform="translate({x} {y})" data-legend-door="{html.escape(door_type)}" data-door-state="{html.escape(door_state)}" stroke="{ink}" fill="{style["legend_fill"]}" stroke-width="1.4"{door_dash}><rect x="{-door_width/2:g}" y="-3" width="{door_width:g}" height="6"/>{lock_mark}{secret_mark}</g>')
+                out.append(f'<text x="{x+24}" y="{y+4}" font-family="Arial" font-size="10" fill="{ink}">{esc(item)}</text>')
     if style['border']: out.append(f'<rect x="1" y="1" width="{W-2}" height="{H+extra-2}" fill="none" stroke="{ink}" stroke-width="1"/>')
     return '\n'.join(out+['</svg>'])
 
