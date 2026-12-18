@@ -14,3 +14,14 @@ The verified private publishing ZIP supplied source-grid JSON/SVG traces for Pyr
 Repository-local `.venv-rc`: geometry/collection tests 37/37, RPG tool tests 5/5, package tests 9/9, four floor canonical maps validated, compilation and `git diff --check` passed. Private edition PDFs were text-extracted with PyMuPDF and inspected at print-size page dimensions.
 
 Private outputs are under `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v05-complete-black-pyramid` and are recorded in its manifest. Three PDFs preserve the complete source text and author attribution, with additions marked as editorial or reconstructed.
+
+## Project skill application
+
+The repository package manager validated all 19 managed skills and installed the desktop-publishing and RPG-publishing packs into the ignored project-local `.agents/skills/` directory. The applicable skills were read before this correction and used as follows:
+
+- `asc-desktop-publishing`, `asc-editorial-layout`, `asc-print-typography`, `asc-paged-media`, `asc-book-production`: selected editable HTML/CSS, page styles, typography roles, paged rendering, section structure, folios and bookmarks.
+- `asc-print-preflight`, `asc-publication-review`: checked page size/count, extracted text, fonts, bookmarks, hashes and visual comparison sheets. Vendor-specific PDF/X, bleed, ICC and press checks remain unverified because no printer contract was supplied.
+- `asc-rpg-publication`, `asc-rpg-module-layout`: kept original text separate from editorial cartography, retained referee-only status and preserved source attribution.
+- `asc-dungeon-cartography`: preserved source grids, traced recovered wall segments, polygonized regions, attached only valid door intervals and retained unresolved glyphs as uncertainty.
+- `asc-rpg-statblocks`, `asc-rpg-handouts`, `asc-adventure-validation`: reviewed as guardrails; no stat blocks, player handouts or reachability certification were invented in this source-collection milestone.
+- `asc-rpg-art-direction`: kept four theme treatments independent of canonical geometry and preserved source evidence rather than copying proprietary marks.
