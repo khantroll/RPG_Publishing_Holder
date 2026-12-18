@@ -17,7 +17,17 @@ This evaluation starts from RC commit `3eb3bf9` and covers the v0.4 style-engine
 
 Repository-local environment: Python 3.14.2; Shapely 2.2.0; CairoSVG 2.9.1; Pillow 12.3.0; jsonschema 4.26.0. The system-wide Python installation was not modified.
 
-The focused geometry suite passed 30/30. The final report records the full commands and results, including package symlink-baseline coverage and `git diff --check`.
+The focused geometry suite passed 30/30. Reproducible validation from the repository root:
+
+```powershell
+$py='.\.venv-rc\Scripts\python.exe'
+& $py rpg-publishing/geometry/test_cartography.py  # 30 tests, OK
+& $py rpg-publishing/tools/test_rpg.py             # 5 tests, OK
+& $py -m unittest discover -s tests                # 9 tests, OK
+git diff --check                                   # clean
+```
+
+Python compilation of `cartography.py`, `render_png.py`, `demo.py` and `test_cartography.py` also passed. The private SVGs and PNGs were regenerated from final source revision `554f65e` before the manifest was refreshed.
 
 ## Private artifacts and visual review
 
