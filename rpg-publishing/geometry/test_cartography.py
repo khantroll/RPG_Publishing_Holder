@@ -23,6 +23,10 @@ class GeometryTests(unittest.TestCase):
             geometry=[ET.tostring(n) for n in root.find('s:defs/s:clipPath',ns)]
             if base is None: base=geometry
             else: self.assertEqual(base,geometry)
+    def test_clip_path_has_only_children_browsers_accept(self):
+        root=ET.fromstring(render(fixture())); clip=root.find('.//{http://www.w3.org/2000/svg}clipPath')
+        self.assertTrue(len(clip)); self.assertLessEqual({n.tag.split('}')[1] for n in clip},{'path','circle'})
+
     def test_out_of_bounds(self):
         m=fixture();m['features'][0]['at']=[-1,0]
         with self.assertRaises(ValueError):validate(m)

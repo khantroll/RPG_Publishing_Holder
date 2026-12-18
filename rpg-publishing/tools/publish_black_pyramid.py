@@ -1,8 +1,9 @@
 """Build private searchable Black Pyramid editions from editable HTML/CSS."""
-import argparse, hashlib, html, json, re, tempfile, zipfile
+import argparse, hashlib, html, json, re, tempfile, time, zipfile
 from pathlib import Path
-import fitz
+import pymupdf as fitz
 import subprocess
+from PIL import Image, ImageChops, ImageStat
 
 EDITIONS = {'classic': ('Classic TSR-inspired edition','#174d85','#fff','classic-blue'), 'monochrome': ('Old-school monochrome edition','#222','#fff','monochrome'), 'parchment': ('Modern parchment fantasy edition','#694c2f','#f2e2bf','parchment')}
 INNS = {
@@ -104,35 +105,74 @@ def document(source,collection,edition):
         text='\n'.join(rows); (collection/'inns').mkdir(parents=True,exist_ok=True); (collection/'inns'/f'{name}-source.txt').write_text(text+'\n',encoding='utf-8'); (collection/'inns'/f'{name}.json').write_text(json.dumps(grid_map(text,name),indent=2)+'\n',encoding='utf-8'); sections.append(f'<h2>{html.escape(name.replace("-"," ").title())}</h2><pre class="original-source">{html.escape(text)}</pre>')
     sections.append('</section>'+handouts(source))
     return ''.join(sections)+'</body></html>'
+def chrome_pdf(html_path, pdf, timeout=120):
+    """Print to PDF, then stop Chrome: headless Chrome can linger after writing."""
+    chrome = Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+    if not chrome.exists():
+        raise RuntimeError('No supported HTML-to-PDF backend is available')
+    pdf = Path(pdf).resolve(); pdf.unlink(missing_ok=True)
+    with tempfile.TemporaryDirectory(prefix='rpg-publishing-chrome-', ignore_cleanup_errors=True) as profile:
+        process = subprocess.Popen([str(chrome), '--headless=new', '--disable-gpu', '--disable-extensions', '--no-pdf-header-footer', '--no-first-run', f'--user-data-dir={profile}', f'--print-to-pdf={pdf}', Path(html_path).resolve().as_uri()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        deadline = time.monotonic() + timeout
+        try:
+            while not (pdf.exists() and pdf.read_bytes()[-1024:].rstrip().endswith(b'%%EOF')):
+                if process.poll() is not None and not pdf.exists(): raise RuntimeError('Chrome exited without writing a PDF')
+                if time.monotonic() > deadline: raise TimeoutError(f'Chrome did not finish {pdf.name}')
+                time.sleep(.1)
+        finally:
+            process.kill()
+            try: process.wait(timeout=5)
+            except subprocess.TimeoutExpired: pass  # Windows can reap Chrome slowly; the PDF is already complete
 def render_pdf(source_html, html_path, pdf):
     try:
         from weasyprint import HTML
         HTML(string=source_html, base_url=str(html_path.parent)).write_pdf(str(pdf))
         return 'weasyprint'
     except (ImportError, OSError):
-        chrome = Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe')
-        if not chrome.exists():
-            raise RuntimeError('No supported HTML-to-PDF backend is available')
-        profile = tempfile.mkdtemp(prefix='rpg-publishing-chrome-')
-        try:
-            subprocess.run([str(chrome), '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-extensions', '--no-pdf-header-footer', '--no-first-run', f'--user-data-dir={profile}', f'--print-to-pdf={pdf}', html_path.as_uri()], check=True, capture_output=True, text=True, timeout=120)
-        except subprocess.TimeoutExpired:
-            if not pdf.exists() or pdf.stat().st_size == 0:
-                raise
+        chrome_pdf(html_path, pdf)
         return 'chrome-headless'
 
+BOOKMARKS = ('Original adventure text', 'Canonical cartography', 'Inn map source appendices', 'Player handouts')
+def heading_page(doc, title, size=18):
+    """Return the only page that sets title as a display heading (contents entries are smaller)."""
+    pages = [i for i, page in enumerate(doc, 1) for block in page.get_text('dict')['blocks'] for line in block.get('lines', [])
+             if ''.join(span['text'] for span in line['spans']).strip() == title and line['spans'][0]['size'] >= size]
+    if len(pages) != 1: raise RuntimeError(f'Expected one heading for bookmark {title!r}, found pages {pages}')
+    return pages[0]
+def bookmark_errors(doc):
+    return [f'{title}: points to {page}, heading is on {heading_page(doc, title)}' for _, title, page in doc.get_toc() if page != heading_page(doc, title)]
 def add_toc(pdf):
-    doc=fitz.open(pdf); page=next((i+1 for i,p in enumerate(doc) if 'Canonical cartography' in p.get_text()),min(2,len(doc))); doc.set_toc([[1,'Original adventure text',1],[1,'Canonical cartography',page],[1,'Inn map source appendices',len(doc)]]); temp=Path(str(pdf)+'.tmp'); doc.save(temp); doc.close(); temp.replace(pdf)
+    doc=fitz.open(pdf); doc.set_toc([[1, title, heading_page(doc, title)] for title in BOOKMARKS]); temp=Path(str(pdf)+'.tmp'); doc.save(temp); doc.close(); temp.replace(pdf)
+def tile_error(actual, expected, tiles=16):
+    """Worst mean channel difference of any tile, so one blank room cannot be averaged away."""
+    size = (tiles*24, tiles*24)  # equal tiles; smoothing absorbs antialiasing and font hinting
+    delta = ImageChops.difference(*(im.convert('RGB').resize(size, Image.Resampling.BOX) for im in (actual, expected)))
+    return max(max(ImageStat.Stat(delta.crop((x, y, x+24, y+24))).mean) for x in range(0, size[0], 24) for y in range(0, size[1], 24))
+def map_pixel_check(doc, references, limit=36):
+    """Compare each printed map with its independent CairoSVG rendering."""
+    checks=[]
+    for title, reference in references.items():
+        expected=Image.open(reference); aspect=expected.width/expected.height
+        pages=[p for p in doc if title in (line.strip() for line in p.get_text().splitlines())]
+        if len(pages)!=1: checks.append({'map':title,'pass':False,'reason':f'{len(pages)} map pages'}); continue
+        frames=[r for r in (d['rect'] for d in pages[0].get_drawings()) if r.height and r.width>pages[0].rect.width*.5 and abs(r.width/r.height-aspect)<aspect*.02]
+        if not frames: checks.append({'map':title,'pass':False,'reason':'map frame not found'}); continue
+        pix=pages[0].get_pixmap(clip=max(frames,key=lambda r:r.width),matrix=fitz.Matrix(2,2),alpha=False)
+        error=tile_error(Image.frombytes('RGB',(pix.width,pix.height),pix.samples),expected)
+        checks.append({'map':title,'page':pages[0].number+1,'worst_tile_error':round(error,1),'pass':error<limit})
+    return checks
 def build(zip_path,collection,output):
     with zipfile.ZipFile(zip_path) as archive: source=archive.read('black_pyramid.txt').decode('utf-8')
     (output/'publishing-source').mkdir(parents=True,exist_ok=True); (output/'source-text-copy.txt').write_text(source,encoding='utf-8'); validation={'source_sha256':hashlib.sha256(source.encode()).hexdigest(),'editions':{}}
     for edition in EDITIONS:
-        source_html=document(source,collection,edition); html_path=output/'publishing-source'/f'black-pyramid-{edition}.html'; html_path.write_text(source_html,encoding='utf-8'); pdf=output/'editions'/f'black-pyramid-{edition}.pdf'; pdf.parent.mkdir(parents=True,exist_ok=True); backend=render_pdf(source_html,html_path,pdf); add_toc(pdf); doc=fitz.open(pdf); extracted='\n'.join(p.get_text() for p in doc); fidelity=fidelity_result(source,extracted); validation['editions'][edition]={'pdf_pages':len(doc),'pdf_bytes':pdf.stat().st_size,**fidelity,'toc_entries':len(doc.get_toc()),'embedded_font_names':sorted({font[3] for p in doc for font in p.get_fonts()}),'backend':backend};
+        source_html=document(source,collection,edition); html_path=output/'publishing-source'/f'black-pyramid-{edition}.html'; html_path.write_text(source_html,encoding='utf-8'); pdf=output/'editions'/f'black-pyramid-{edition}.pdf'; pdf.parent.mkdir(parents=True,exist_ok=True); backend=render_pdf(source_html,html_path,pdf); add_toc(pdf); doc=fitz.open(pdf); extracted='\n'.join(p.get_text() for p in doc); fidelity=fidelity_result(source,extracted); pixels=map_pixel_check(doc,{f'Pyramid Floor {n}':collection/'maps'/f'floor-{n}-{EDITIONS[edition][3]}.png' for n in range(1,5)}); bookmarks=bookmark_errors(doc); validation['editions'][edition]={'pdf_pages':len(doc),'pdf_bytes':pdf.stat().st_size,**fidelity,'map_pixel_checks':pixels,'bookmark_errors':bookmarks,'toc_entries':len(doc.get_toc()),'embedded_font_names':sorted({font[3] for p in doc for font in p.get_fonts()}),'backend':backend};
         representative=output/'page-previews'/edition; representative.mkdir(parents=True,exist_ok=True)
         for page_no in sorted({0, min(1,len(doc)-1), min(8,len(doc)-1), len(doc)-1}):
             pix=doc[page_no].get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False); pix.save(str(representative/f'page-{page_no+1:03d}.png'))
         doc.close()
         if not fidelity['source_fidelity_pass']: raise RuntimeError(f'Source fidelity failed for {edition}: missing, duplicated or reordered manuscript tokens')
+        if bookmarks: raise RuntimeError(f'Bookmark destinations are wrong for {edition}: {bookmarks}')
+        if not all(check['pass'] for check in pixels): raise RuntimeError(f'PDF map pixel check failed for {edition}: {pixels}')
     (output/'pdf-validation.json').write_text(json.dumps(validation,indent=2)+'\n',encoding='utf-8')
 def main():
     p=argparse.ArgumentParser(); p.add_argument('zip_path',type=Path); p.add_argument('collection',type=Path); p.add_argument('output',type=Path); a=p.parse_args(); build(a.zip_path,a.collection,a.output)
