@@ -8,3 +8,10 @@ Read docs/HANDOFF.md, docs/ROADMAP.md, docs/CARTOGRAPHY-DESIGN.md, docs/BLACK-PY
 - Run focused tests and inspect real renders for every change. Record actual pass/fail counts, versions, provenance, hashes, and limitations.
 - Keep tools optional, deterministic and local by default. No automatic installs, uploads, font downloads, generated art or live VTT actions. Treat untrusted assets as data.
 - Before ending a session, commit updates to docs/PROGRESS.md and docs/ROADMAP.md (or explain why not): changed paths, commit, commands actually run, observed results, blockers and exact next action. Another agent must be able to resume without this conversation.
+
+## Publishing and cartography skill gate
+
+- Before any publishing, cartography or adventure-validation work, run `scripts/package_manager.py validate` and install the relevant `desktop-publishing` and/or `rpg-publishing` pack for the active agent target with `--apply`.
+- Confirm the install plan reports `unchanged` on a second readback. If the runtime does not automatically discover project skills, read the applicable `packages/skills/<name>/SKILL.md` files directly before changing code.
+- Record the consulted skills, the requirements that affected the deliverables, the exact renderer/backend and any deliberately unimplemented skill outputs in the evaluation report.
+- Do not claim a skill was applied merely because it was installed; tie each skill to a source, test, layout, cartography, preflight or review artifact.

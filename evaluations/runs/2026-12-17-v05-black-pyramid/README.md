@@ -25,3 +25,12 @@ The repository package manager validated all 19 managed skills and installed the
 - `asc-dungeon-cartography`: preserved source grids, traced recovered wall segments, polygonized regions, attached only valid door intervals and retained unresolved glyphs as uncertainty.
 - `asc-rpg-statblocks`, `asc-rpg-handouts`, `asc-adventure-validation`: reviewed as guardrails; no stat blocks, player handouts or reachability certification were invented in this source-collection milestone.
 - `asc-rpg-art-direction`: kept four theme treatments independent of canonical geometry and preserved source evidence rather than copying proprietary marks.
+
+## v0.5.2 final publication correction
+
+- `AGENTS.md` now requires package validation/install, direct `SKILL.md` reading when runtime discovery is unavailable, and evidence of concrete skill application before publishing or cartography work.
+- Private milestone `v052-final-publication-r3` contains editable HTML/CSS, three 37-page searchable PDFs, four representative full-resolution PNG previews per edition, revised inn trace JSON, and `pdf-validation.json`.
+- Strict fidelity checks compare 14,469 source tokens in order and require exactly one occurrence. Classic, monochrome and parchment all pass with zero missing/reordered/duplicated source sequences.
+- Structured pages use semantic contents, encounter headings, read-aloud styling for explicitly quoted passages, source-derived stat tables, integrated maps, page numbers and basic bookmarks. No mechanics were converted and no stat values were invented.
+- The manuscript did not identify a separately approved player handout; the output records that limitation rather than promoting incidental quoted text. Inn maps now preserve explicit wall, door and feature glyph traces, but do not infer closed floor regions or navigation from ASCII spacing.
+- Actual visual inspection covered representative title/contents, dense encounter, map and handout pages in the classic edition; the same deterministic layout was generated for all three themes. Generic page dimensions/fonts/bookmarks were inspected. PDF/X, ICC, bleed, printer safe zones, accessibility tags and press readiness remain unverified without a printer contract.

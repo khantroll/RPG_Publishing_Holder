@@ -36,6 +36,7 @@
 - [ ] Full adventure state validation: keys, consumable clues, gates, routes, softlocks; report contradictions rather than rewrite.
 - [ ] Verify source fidelity, navigation, clue accuracy, spoiler separation and legibility. Expand edition templates only with rules provenance.
 - [ ] Native Typst/Scribus and printer preflight trials when available.
+- [x] v0.5.2 structured HTML/CSS referee publication proof with strict source-token fidelity, semantic encounter/stat layouts, source-supported handout review, contents/bookmarks and representative page previews. Full player-safe handouts, reachability certification and vendor-specific press preflight remain gated on approved content/specifications.
 
 ## Phase 5 — player maps and VTT
 - [ ] Explicit region/feature masks and secret topology/metadata audit.
