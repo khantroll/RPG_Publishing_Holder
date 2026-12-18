@@ -142,6 +142,19 @@ class GeometryTests(unittest.TestCase):
         schema=json.loads((Path(__file__).resolve().parents[1] / 'schemas' / 'geometric-map.schema.json').read_text(encoding='utf-8'))
         jsonschema.Draft202012Validator(schema).validate(self.architectural_fixture())
 
+    def test_hole_path_retains_subtractive_winding(self):
+        s=render(self.architectural_fixture())
+        self.assertIn('fill-rule="nonzero"', s)
+        self.assertNotIn('reversed', s)
+
+    def test_indicators_require_evidence_and_scale_physical_units(self):
+        m=fixture(); m['presentation']={'north_arrow':True,'scale_bar':5}
+        s=render(m); self.assertNotIn('data-indicator="north"', s)
+        m['presentation']['north_evidence']='fixture'; self.assertIn('data-indicator="north"', render(m))
+
+    def test_crosshatch_has_two_directions(self):
+        self.assertIn('M0 8 L8 0 M0 0 L8 8', render(fixture(), 'old-school-ink'))
+
     def test_optional_exact_union_is_explicit(self):
         from boolean import available, union_regions
         if available():
