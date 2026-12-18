@@ -66,3 +66,10 @@
 ## 2026-12-17 — v0.3 Alpha cloud review
 - Static review of a798b04 recorded in evaluations/runs/2026-12-17-v03-alpha-review/README.md. Floor holes, real door openings, topology, raster parity and schema/runtime consistency remain blockers. Private renders not inspected and tests not independently rerun in cloud session.
 - Next: v0.3 Beta geometry correctness gates in review; use synthetic fixtures then re-review private Floor 1. No infrastructure changes.
+
+## 2026-12-17 — v0.3 Beta geometry gates
+- Addressed Alpha P0/P1 findings in `cartography.py`, `render_png.py`, `boolean.py`, the JSON schema and geometry tests. SVG now renders overlapping regions through a union mask and subtracts contained holes; explicit walls support stable IDs and door openings use wall ID, offset, width and normal orientation. Explicit traversable connections are separated from clue edges and exposed through `adjacency()`.
+- Added optional Shapely exact-union adapter. Shapely is not installed in this environment, so no dependency was added; absence is explicit and SVG mask rendering remains deterministic.
+- PNG generation now creates canonical SVG first, using CairoSVG when available and a documented Pillow fallback otherwise. Schema/runtime parity and deep-copy theme invariance are tested.
+- Synthetic geometry tests: 22/22 passed. Private Floor 1 draft validates and was regenerated into `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v03-beta` without modifying the prior milestone. Visual side-by-side inspection completed locally.
+- Remaining limitations: Floor 1 source ambiguity remains; CairoSVG and Shapely were unavailable; package symlink security test still requires Windows symlink privilege. Next action: independent Beta review, then commit/push only code, tests, docs and non-sensitive evaluation evidence.

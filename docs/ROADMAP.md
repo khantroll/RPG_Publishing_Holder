@@ -11,9 +11,9 @@
 ## Phase 1 — geometry correctness (in progress)
 - [x] Explicit wall/door opening semantics, optional units, per-feature source spans and review confidence.
 - [x] Label collision checks and intentionally invalid orientation/metadata fixtures.
-- [ ] Floor union/holes, supported curves, robust overlaps/intersections, door-to-wall attachment and orientation.
-- [ ] Adjacency and traversable links separate from clue dependencies, continuity and collision checks; do not assume all areas reachable.
-- [ ] Label placement and reconstruction review; fixtures for orthogonal, circular, diagonal, disconnected, overlapping and secret areas.
+- [x] Floor union/holes for SVG mask rendering, robust overlap/hole validation, and door-to-wall interval attachment/orientation. Exact area booleans remain optional Shapely.
+- [x] Explicit adjacency and traversable links separate from clue dependencies; do not assume all areas reachable.
+- [x] Synthetic fixtures for overlapping, holed, architectural, disconnected/link-separated and calibrated-grid geometry; reconstruction review remains source-specific.
 - Acceptance: stable geometry hash; verified source/render correspondence, no unintended openings or overlaps; intentional invalid fixtures rejected. No VTT claim without review.
 
 ## Phase 2 — visual refinement

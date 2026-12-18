@@ -1,8 +1,19 @@
-import copy, unittest, xml.etree.ElementTree as ET
-from cartography import THEMES, SYMBOLS, render, validate, digest
+import copy, json, unittest, xml.etree.ElementTree as ET
+from pathlib import Path
+from cartography import THEMES, SYMBOLS, adjacency, render, validate, digest
 from demo import fixture
 
 class GeometryTests(unittest.TestCase):
+    def architectural_fixture(self):
+        return {'schema_version':1,'id':'architectural','title':'Architectural Test','status':'draft','source':'rights-cleared synthetic fixture','width':10,'height':8,'grid':2,'grid_origin':[.5,.5],
+            'regions':[{'id':'west','kind':'polygon','points':[[1,1],[6,1],[6,6],[1,6]],'holes':[[[2,2],[3,2],[3,3],[2,3]]]}, {'id':'east','kind':'polygon','points':[[5,1],[9,1],[9,6],[5,6]]}],
+            'walls':[{'id':'partition','from':[5,1.5],'to':[5,5.5],'regions':['west','east']}],
+            'doors':[{'at':[5,3.5],'wall_id':'partition','offset':2,'width':1,'orientation':0,'opening':'single','provenance':{'confidence':'confirmed'}}],
+            'features':[{'kind':'pillar','at':[7,3],'angle':45,'provenance':{'confidence':'confirmed'}}],
+            'labels':[{'text':'W','at':[3.5,4]},{'text':'E','at':[7,4]}],
+            'connections':[{'id':'west-east','from':'west','to':'east','kind':'traversable'}],
+            'scale':{'units_per_grid':5,'unit':'feet'}}
+
     def test_styles_preserve_geometry(self):
         m=fixture(); h=digest(m); base=None; ns={'s':'http://www.w3.org/2000/svg'}
         for t in THEMES:
@@ -53,11 +64,55 @@ class GeometryTests(unittest.TestCase):
         self.assertTrue(validate(m))
 
     def test_themes_keep_all_authoritative_feature_coordinates(self):
-        m=fixture(); expected=(m['regions'],m['walls'],m['features'],m['labels'])
+        m=fixture(); expected=copy.deepcopy((m['regions'],m['walls'],m['features'],m['labels']))
         for t in THEMES:
             render(m,t)
             self.assertEqual((m['regions'],m['walls'],m['features'],m['labels']), expected)
 
     def test_missing_fields_are_validation_errors(self):
         with self.assertRaises(ValueError): validate({'schema_version':1})
+
+    def test_overlapping_regions_and_holes_are_valid_architecture(self):
+        m=self.architectural_fixture(); self.assertTrue(validate(m)); svg=render(m)
+        self.assertIn('floor-mask',svg); self.assertIn('url(#floor-mask)',svg)
+
+    def test_hole_must_be_inside_region(self):
+        m=self.architectural_fixture(); m['regions'][0]['holes'][0][0]=[0,0]
+        with self.assertRaises(ValueError): validate(m)
+
+    def test_hole_may_not_touch_region_boundary(self):
+        m=self.architectural_fixture(); m['regions'][0]['holes'][0][0]=[1,2]
+        with self.assertRaises(ValueError): validate(m)
+
+    def test_door_must_attach_to_wall_interval(self):
+        m=self.architectural_fixture(); m['doors'][0]['at']=[5,4]
+        with self.assertRaises(ValueError): validate(m)
+
+    def test_connections_reference_regions(self):
+        m=self.architectural_fixture(); m['connections'][0]['to']='missing'
+        with self.assertRaises(ValueError): validate(m)
+
+    def test_adjacency_separates_clue_edges(self):
+        m=self.architectural_fixture(); m['connections'].append({'from':'west','to':'east','kind':'clue'})
+        self.assertEqual(adjacency(m)['west'],['east'])
+
+    def test_png_pipeline_starts_from_canonical_svg(self):
+        from render_png import svg_document
+        m=self.architectural_fixture(); self.assertEqual(svg_document(m,'classic-blue'),render(m,'classic-blue'))
+
+    def test_schema_accepts_runtime_architectural_fixture(self):
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest('jsonschema is optional')
+        schema=json.loads((Path(__file__).resolve().parents[1] / 'schemas' / 'geometric-map.schema.json').read_text(encoding='utf-8'))
+        jsonschema.Draft202012Validator(schema).validate(self.architectural_fixture())
+
+    def test_optional_exact_union_is_explicit(self):
+        from boolean import available, union_regions
+        if available():
+            self.assertGreater(union_regions(self.architectural_fixture()).area, 0)
+        else:
+            with self.assertRaisesRegex(RuntimeError, 'optional Shapely'):
+                union_regions(self.architectural_fixture())
 if __name__=='__main__':unittest.main()

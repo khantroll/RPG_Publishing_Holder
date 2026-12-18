@@ -42,6 +42,7 @@
           {
             "type": "object",
             "properties": {
+              "id": {"type": "string", "minLength": 1},
               "kind": {
                 "const": "polygon"
               },
@@ -64,7 +65,8 @@
                   "minItems": 3,
                   "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
                 }
-              }
+                },
+              "provenance": {"$ref": "#/$defs/provenance"}
             },
             "required": [
               "kind",
@@ -74,6 +76,7 @@
           {
             "type": "object",
             "properties": {
+              "id": {"type": "string", "minLength": 1},
               "kind": {
                 "const": "circle"
               },
@@ -88,7 +91,8 @@
               "radius": {
                 "type": "number",
                 "exclusiveMinimum": 0
-              }
+              },
+              "provenance": {"$ref": "#/$defs/provenance"}
             },
             "required": [
               "kind",
@@ -112,8 +116,11 @@
           {
             "type": "object",
             "properties": {
+              "id": {"type": "string", "minLength": 1},
               "from": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
               "to": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+              "regions": {"type": "array", "items": {"type": "string"}},
+              "openings": {"type": "array", "items": {"type": "object", "properties": {"start": {"type": "number", "minimum": 0}, "end": {"type": "number", "exclusiveMinimum": 0}}, "required": ["start", "end"]}},
               "provenance": {"$ref": "#/$defs/provenance"}
             },
             "required": ["from", "to"]
@@ -127,7 +134,10 @@
         "type": "object",
         "properties": {
           "at": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
-          "orientation": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+          "wall_id": {"type": "string", "minLength": 1},
+          "offset": {"type": "number", "minimum": 0},
+          "width": {"type": "number", "exclusiveMinimum": 0},
+          "orientation": {"type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 360},
           "opening": {"enum": ["single", "double", "locked", "secret"]},
           "provenance": {"$ref": "#/$defs/provenance"}
         },
@@ -135,9 +145,23 @@
       }
     },
     "scale": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {"units_per_grid": {"type": "number", "exclusiveMinimum": 0}, "unit": {"type": "string", "minLength": 1}},
       "required": ["units_per_grid", "unit"]
+    },
+    "grid_origin": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "from": {"type": "string", "minLength": 1},
+          "to": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["traversable", "clue"]}
+        },
+        "required": ["from", "to"]
+      }
     },
     "provenance": {"$ref": "#/$defs/provenance"},
     "features": {
@@ -174,9 +198,8 @@
               "type": "number"
             }
           },
-          "angle": {
-            "type": "number"
-          }
+          "angle": {"type": "number"},
+          "provenance": {"$ref": "#/$defs/provenance"}
         },
         "required": [
           "kind",
@@ -200,7 +223,9 @@
             "items": {
               "type": "number"
             }
-          }
+          },
+          "collision_radius": {"type": "number", "exclusiveMinimum": 0},
+          "provenance": {"$ref": "#/$defs/provenance"}
         },
         "required": [
           "text",
@@ -211,7 +236,7 @@
   },
   "$defs": {
     "provenance": {
-      "type": "object",
+      "type": ["object", "null"],
       "properties": {
         "source_span": {"type": "string"},
         "confidence": {"enum": ["confirmed", "inferred", "unresolved"]},
