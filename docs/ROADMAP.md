@@ -17,11 +17,11 @@
 - Acceptance: stable geometry hash; verified source/render correspondence, no unintended openings or overlaps; intentional invalid fixtures rejected. No VTT claim without review.
 
 ## Phase 2 — visual refinement
-- [ ] Classic blue: solid exterior, white continuous floor, clipped fine grid, integrated labels, oriented doors, curves/diagonals, semantic symbols and generated key. Add page-level north/scale/key/encounter-table integration where appropriate.
-- [ ] Old-school crosshatching, parchment texture, theme-specific widths, symbol variants and typography.
-- [ ] Verify print readability and monochrome at intended size.
+- [x] Classic blue: solid exterior, white continuous floor, clipped fine grid, integrated labels, oriented doors, curves/diagonals, semantic symbols and generated key. Add page-level north/scale/key integration where source metadata supports it.
+- [x] Monochrome crosshatching, parchment texture, technical patterning, theme-specific widths, symbol variants and typography.
+- [x] Verify print readability and monochrome at intended publication resolution with synthetic and Floor 1 side-by-side renders.
 - [ ] Modern illustrated terrain/furniture/shadows with rights-cleared assets; tactical preset remains distinct from actual illustrated battlemap.
-- Acceptance: side-by-side renders, identical geometry and feature coordinates, actual visual review.
+- Acceptance: side-by-side renders, identical geometry and feature coordinates, actual visual review. v0.4 evidence is recorded in `evaluations/runs/2026-12-17-v04-style-engine/README.md`; illustrated terrain and encounter-table composition remain pending.
 
 ## Phase 3 — private Black Pyramid reconstruction
 - [ ] Reopen complete ASCII maps and descriptions, verify hash.

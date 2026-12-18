@@ -1,13 +1,28 @@
 """Deterministic geometric referee maps; no external assets or network."""
-import argparse, hashlib, html, json, math
+import argparse, copy, hashlib, html, json, math
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent
 THEMES = json.loads((ASSETS / 'themes.json').read_text(encoding='utf-8'))
 SYMBOLS = json.loads((ASSETS / 'symbols.json').read_text(encoding='utf-8'))
+SYMBOL_VARIANTS = json.loads((ASSETS / 'symbol_variants.json').read_text(encoding='utf-8'))
 
 def digest(data):
     return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+
+
+def normalize_winding(map_data):
+    """Return a copy with CCW outer rings and CW hole rings."""
+    normalized = copy.deepcopy(map_data)
+    for region in normalized.get('regions', []):
+        if region.get('kind') != 'polygon':
+            continue
+        if _ring_area(region['points']) < 0:
+            region['points'].reverse()
+        for hole in region.get('holes', []):
+            if _ring_area(hole) > 0:
+                hole.reverse()
+    return normalized
 
 def number(x):
     return type(x) in (int,float) and math.isfinite(x)
@@ -266,60 +281,76 @@ def physically_validated_adjacency(m):
             result[regions[0]].add(regions[1]); result[regions[1]].add(regions[0])
     return {key: sorted(value) for key, value in result.items()}
 
-def render(m,theme='classic-blue',legend=True):
+def render(m, theme='classic-blue', legend=True):
+    m = normalize_winding(m)
     validate(m)
-    bg,floor,ink,grid,texture=THEMES[theme]; w,h,g=m['width'],m['height'],m['grid']; s=32; pad=22
-    esc=html.escape; title=esc(m['title']); kinds=sorted({f['kind'] for f in m['features']}); door_legend=sorted({(d.get('type') or ('single' if d.get('opening') in (None, 'locked') else d.get('opening')), d.get('state', 'locked' if d.get('opening') == 'locked' else 'closed')) for d in m.get('doors', [])}); W=w*s+2*pad; H=h*s+2*pad; cols=max(1,int(W//125)); extra=(math.ceil((len(kinds)+len(door_legend))/cols)*28+36) if legend else 0
-    def xy(p): return (pad+p[0]*s,pad+p[1]*s)
+    if theme not in THEMES:
+        raise ValueError(f'Unknown theme: {theme}')
+    style = THEMES[theme]; w, h, g = m['width'], m['height'], m['grid']; s = 32; pad = 28
+    esc = html.escape; title = esc(m['title']); bg = style['background']; floor = style['floor']; ink = style['ink']; grid = style['grid']
+    presentation = m.get('presentation', {}); kinds = sorted({f['kind'] for f in m['features']})
+    door_legend = sorted({(d.get('type') or ('single' if d.get('opening') in (None, 'locked') else d.get('opening')), d.get('state', 'locked' if d.get('opening') == 'locked' else 'closed')) for d in m.get('doors', [])})
+    indicators = int(bool(presentation.get('north_arrow'))) + int(bool(presentation.get('scale_bar')))
+    items = kinds + [f'door: {a} ({b})' for a, b in door_legend]
+    W = w*s + 2*pad; H = h*s + 2*pad; cols = max(1, int(W // 150)); rows = math.ceil(len(items) / cols) if items else 0
+    extra = (50 + rows*30 + indicators*24) if legend else 0
+    def xy(p): return (pad+p[0]*s, pad+p[1]*s)
     def shape(r):
-        if r['kind']=='circle':
-            x,y=xy(r['center']);return f'<circle cx="{x}" cy="{y}" r="{r["radius"]*s}"/>'
+        if r['kind'] == 'circle':
+            x, y = xy(r['center']); return f'<circle cx="{x}" cy="{y}" r="{r["radius"]*s}"/>'
         return '<polygon points="'+' '.join(f'{x},{y}' for x,y in map(xy,r['points']))+'"/>'
     def ring_path(points):
-        pts=[xy(p) for p in points]
-        return 'M '+' L '.join(f'{x:g},{y:g}' for x,y in pts)+' Z'
-    clip_shapes=[]
+        pts = [xy(p) for p in points]; return 'M '+' L '.join(f'{x:g},{y:g}' for x,y in pts)+' Z'
+    clip_geometry = []
     for region in m['regions']:
-        if region['kind']=='circle': clip_shapes.append(shape(region))
+        if region['kind'] == 'circle': clip_geometry.append(shape(region))
         else:
-            rings=[region['points']]+[list(reversed(hole)) for hole in region.get('holes', [])]
-            clip_shapes.append(f'<path d="{" ".join(ring_path(ring) for ring in rings)}"/>')
-    shapes=''.join(map(shape,m['regions'])); clip_geometry=''.join(clip_shapes); step=g*s; ox,oy=m.get('grid_origin',[0,0]);
-    out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H+extra}" viewBox="0 0 {W} {H+extra}">',f'<title>{title} — referee {m["status"]}</title>',f'<desc>Geometry SHA-256 {digest(m)}; grid spacing is {g} drawing units with origin {ox},{oy}.</desc>',f'<defs><clipPath id="floor"><g fill-rule="nonzero" clip-rule="nonzero">{clip_geometry}</g></clipPath><pattern id="grid" width="{step}" height="{step}" x="{pad+ox*s}" y="{pad+oy*s}" patternUnits="userSpaceOnUse"><path d="M {step} 0 H 0 V {step}" stroke="{grid}" stroke-width=".65" fill="none"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="{ink}" stroke-width=".6" opacity=".45"/></pattern><pattern id="paper" width="37" height="41" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r=".8" fill="{ink}" opacity=".12"/><circle cx="23" cy="29" r="1.1" fill="{ink}" opacity=".10"/></pattern></defs>',f'<rect width="{W}" height="{H}" fill="{bg}"/>']
-    if texture=='hatch': out.append(f'<rect width="{W}" height="{H}" fill="url(#hatch)"/>')
-    if theme != "classic-blue": out.append(f'<g fill="none" stroke="{ink}" stroke-width="4" stroke-linejoin="round">{shapes}</g>')
-    out.extend([f'<rect width="{W}" height="{H}" fill="{floor}" clip-path="url(#floor)"/>',f'<rect width="{W}" height="{H}" fill="url(#grid)" clip-path="url(#floor)"/>'])
-    if texture=='paper': out.append(f'<rect width="{W}" height="{H}" fill="url(#paper)"/>')
-    wall_ids = [(_wall_data(w)[2] or f'wall-{i+1}') for i,w in enumerate(m['walls'])]
+            rings = [region['points']] + [list(reversed(hole)) for hole in region.get('holes', [])]
+            clip_geometry.append(f'<path d="{" ".join(ring_path(ring) for ring in rings)}"/>')
+    shapes = ''.join(map(shape, m['regions'])); clip_geometry = ''.join(clip_geometry); step = g*s; ox, oy = m.get('grid_origin', [0, 0])
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H+extra}" viewBox="0 0 {W} {H+extra}">', f'<title>{title} — {esc(theme)} referee {m["status"]}</title>', f'<desc>Geometry SHA-256 {digest(m)}; theme is presentation only; grid spacing is {g} with origin {ox},{oy}.</desc>', f'<defs><clipPath id="floor"><g fill-rule="nonzero" clip-rule="nonzero">{clip_geometry}</g></clipPath><pattern id="grid" width="{step}" height="{step}" x="{pad+ox*s}" y="{pad+oy*s}" patternUnits="userSpaceOnUse"><path d="M {step} 0 H 0 V {step}" stroke="{grid}" stroke-width="{style["grid_width"]}" opacity="{style["grid_opacity"]}" fill="none"/></pattern><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 L8 0" stroke="{ink}" stroke-width=".6" opacity=".35"/></pattern><pattern id="paper" width="37" height="41" patternUnits="userSpaceOnUse"><circle cx="5" cy="8" r=".8" fill="{ink}" opacity=".12"/><circle cx="23" cy="29" r="1.1" fill="{ink}" opacity=".10"/></pattern><pattern id="technical" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H16M0 0V16" stroke="{grid}" stroke-width=".5" opacity=".35"/></pattern></defs>', f'<rect width="{W}" height="{H}" fill="{bg}"/>']
+    if style['texture'] in ('hatch', 'crosshatch'): out.append(f'<rect width="{W}" height="{H}" fill="url(#hatch)"/>')
+    if style['texture'] == 'paper': out.append(f'<rect width="{W}" height="{H}" fill="url(#paper)"/>')
+    if style['texture'] == 'technical': out.append(f'<rect width="{W}" height="{H}" fill="url(#technical)"/>')
+    out.append(f'<rect width="{W}" height="{H}" fill="{floor}" clip-path="url(#floor)"/>')
+    if style['grid_visible']: out.append(f'<rect width="{W}" height="{H}" fill="url(#grid)" clip-path="url(#floor)"/>')
+    if style['outline_width']: out.append(f'<g fill="none" stroke="{ink}" stroke-width="{style["outline_width"]}" stroke-linejoin="round">{shapes}</g>')
+    wall_ids = [(_wall_data(wall)[2] or f'wall-{i+1}') for i, wall in enumerate(m['walls'])]
     for i, wall in enumerate(m['walls']):
-        a,b,_ = _wall_data(wall); length=math.dist(a,b); cuts=[(opening['start'], opening['end']) for opening in wall.get('openings', [])] if isinstance(wall, dict) else []
-        cuts += [(d['offset']-d['width']/2,d['offset']+d['width']/2) for d in m.get('doors',[]) if d.get('wall_id')==wall_ids[i]]; cuts=sorted(cuts)
-        spans=[]; cursor=0
-        for start,end in cuts:
-            if start>cursor: spans.append((cursor,start))
-            cursor=max(cursor,end)
-        if cursor<length: spans.append((cursor,length))
-        if not cuts: spans=[(0,length)]
-        for start,end in spans:
-            p=(_door_position(wall,start) if start else a); q=(_door_position(wall,end) if end<length else b); x,y=xy(p); u,v=xy(q);out.append(f'<path d="M{x} {y} L{u} {v}" stroke="{ink}" stroke-width="{3 if theme=="classic-blue" else 4}" stroke-linecap="square"/>')
+        a, b, _ = _wall_data(wall); length = math.dist(a, b); cuts = [(opening['start'], opening['end']) for opening in wall.get('openings', [])] if isinstance(wall, dict) else []
+        cuts += [(d['offset']-d['width']/2, d['offset']+d['width']/2) for d in m.get('doors', []) if d.get('wall_id') == wall_ids[i]]; cuts = sorted(cuts)
+        spans = []; cursor = 0
+        for start, end in cuts:
+            if start > cursor: spans.append((cursor, start))
+            cursor = max(cursor, end)
+        if cursor < length: spans.append((cursor, length))
+        if not cuts: spans = [(0, length)]
+        for start, end in spans:
+            p = _door_position(wall, start) if start else a; q = _door_position(wall, end) if end < length else b; x, y = xy(p); u, v = xy(q)
+            out.append(f'<path d="M{x} {y} L{u} {v}" stroke="{ink}" stroke-width="{style["wall_width"]}" stroke-linecap="square"/>')
     for door in m.get('doors', []):
-        x, y = xy(door['at']); angle = door.get('orientation', 0)
-        door_type = door.get('type') or ('single' if door.get('opening') in (None, 'locked') else door.get('opening')); opening = {'single': 'D', 'double': 'DD', 'secret': 'S'}[door_type]
-        state = door.get('state', 'closed'); width = door.get('width', .5) * s
-        out.append(f'<g transform="translate({x} {y}) rotate({angle})" data-door-type="{html.escape(door_type)}" data-door-state="{html.escape(state)}" fill="{floor}" stroke="{ink}" stroke-width="1.5"><rect x="{-width/2:g}" y="-3" width="{width:g}" height="6"/><text x="0" y="3" text-anchor="middle" font-size="6" fill="{ink}" stroke="none">{opening}</text></g>')
-    def symbol(kind,x,y,angle=0): return f'<g transform="translate({x} {y}) rotate({angle})" color="{ink}" stroke="{ink}" stroke-width="1.5" fill="{floor}" stroke-linejoin="round">{SYMBOLS[kind]}</g>'
-    for f in m['features']:
-        x,y=xy(f['at']);out.append(symbol(f['kind'],x,y,f.get('angle',0)))
-    for l in m['labels']:
-        x,y=xy(l['at']);out.append(f'<text x="{x}" y="{y+5}" text-anchor="middle" font-family="serif" font-size="17" font-weight="bold" fill="{ink}">{esc(l["text"])}</text>')
+        x, y = xy(door['at']); angle = door.get('orientation', 0); door_type = door.get('type') or ('single' if door.get('opening') in (None, 'locked') else door.get('opening')); state = door.get('state', 'locked' if door.get('opening') == 'locked' else 'closed'); width = door.get('width', .5) * s; fill = floor if state != 'open' else 'none'; dash = ' stroke-dasharray="2,2"' if state == 'open' else ''
+        marker = '<circle cx="0" cy="0" r="2" fill="currentColor" stroke="none"/>' if state == 'locked' else ''
+        out.append(f'<g transform="translate({x} {y}) rotate({angle})" data-door-type="{html.escape(door_type)}" data-door-state="{html.escape(state)}" fill="{fill}" stroke="{ink}" stroke-width="1.5"{dash}><rect x="{-width/2:g}" y="-3" width="{width:g}" height="6"/>{marker}</g>')
+    def symbol(kind, x, y, angle=0):
+        scale = style['symbol_scale']; variant = style.get('symbol_variant', 'classic'); graphic = SYMBOL_VARIANTS.get(variant, {}).get(kind, SYMBOLS[kind]); return f'<g data-symbol="{html.escape(kind)}" data-symbol-variant="{html.escape(variant)}" transform="translate({x} {y}) rotate({angle}) scale({scale})" color="{ink}" stroke="{ink}" stroke-width="1.5" fill="{floor}" stroke-linejoin="round">{graphic}</g>'
+    for feature in m['features']:
+        x, y = xy(feature['at']); out.append(symbol(feature['kind'], x, y, feature.get('angle', 0)))
+    for label in m['labels']:
+        x, y = xy(label['at']); out.append(f'<text x="{x}" y="{y+5}" text-anchor="middle" font-family="{esc(style["label_family"])}" font-size="{style["label_size"]}" font-weight="{style["label_weight"]}" fill="{ink}">{esc(label["text"])}</text>')
+    if presentation.get('north_arrow'):
+        nx, ny = W-pad-20, pad+20; out.append(f'<g data-indicator="north" transform="translate({nx} {ny})" stroke="{style["north_color"]}" fill="none"><path d="M0 15 L0 -15 M0 -15 L-5 -5 M0 -15 L5 -5" stroke-width="2"/><text x="8" y="-8" font-family="Arial" font-size="12" fill="{style["north_color"]}" stroke="none">N</text></g>')
+    if presentation.get('scale_bar'):
+        bar = presentation['scale_bar']; bx, by = pad, H-pad/2; out.append(f'<g data-indicator="scale" stroke="{ink}" fill="none"><path d="M{bx} {by} H{bx+bar*g*s}" stroke-width="3"/><text x="{bx}" y="{by-6}" font-family="Arial" font-size="11" fill="{ink}" stroke="none">{esc(str(bar))} {esc(m.get("scale", {}).get("unit", "grid units") if isinstance(m.get("scale"), dict) else "grid units")}</text></g>')
     if legend:
-        out.append(f'<rect y="{H}" width="{W}" height="{extra}" fill="#ffffff"/><text x="{pad}" y="{H+17}" font-family="serif" font-size="13" fill="{ink}">REFEREE • {m["status"].upper()} • drawing grid</text>')
-        for i,k in enumerate(kinds):
-            x=pad+12+(i%cols)*(W-2*pad)/cols;y=H+35+(i//cols)*28
-            out.append(symbol(k,x,y));out.append(f'<text x="{x+16}" y="{y+4}" font-family="sans-serif" font-size="10" fill="{ink}">{esc(k.replace("-"," "))}</text>')
-        for i, (door_type, state) in enumerate(door_legend):
-            x=pad+12+(i%cols)*(W-2*pad)/cols;y=H+35+((len(kinds)+i)//cols)*28
-            out.append(f'<text x="{x}" y="{y+4}" font-family="sans-serif" font-size="10" fill="{ink}">door: {esc(door_type)} ({esc(state)})</text>')
+        out.append(f'<rect y="{H}" width="{W}" height="{extra}" fill="{style["legend_fill"]}"/>'); out.append(f'<rect y="{H}" width="{W}" height="26" fill="{style["legend_header"]}"/>'); out.append(f'<text x="{pad}" y="{H+18}" font-family="{esc(style["label_family"])}" font-size="13" font-weight="bold" fill="{style["legend_fill"]}">{esc(m["title"])} • {esc(theme)} • {m["status"].upper()}</text>')
+        for i, item in enumerate(items):
+            x = pad+12+(i%cols)*(W-2*pad)/cols; y = H+42+(i//cols)*30
+            if i < len(kinds):
+                out.append(symbol(kinds[i], x, y)); out.append(f'<text x="{x+20}" y="{y+4}" font-family="Arial" font-size="10" fill="{ink}">{esc(kinds[i].replace("-", " "))}</text>')
+            else:
+                out.append(f'<text x="{x}" y="{y+4}" font-family="Arial" font-size="10" fill="{ink}">{esc(item)}</text>')
+    if style['border']: out.append(f'<rect x="1" y="1" width="{W-2}" height="{H+extra-2}" fill="none" stroke="{ink}" stroke-width="1"/>')
     return '\n'.join(out+['</svg>'])
 
 def main():

@@ -1,6 +1,6 @@
 import copy, json, unittest, xml.etree.ElementTree as ET
 from pathlib import Path
-from cartography import THEMES, SYMBOLS, adjacency, physically_validated_adjacency, render, validate, digest
+from cartography import THEMES, SYMBOLS, adjacency, normalize_winding, physically_validated_adjacency, render, validate, digest
 from demo import fixture
 
 class GeometryTests(unittest.TestCase):
@@ -47,7 +47,7 @@ class GeometryTests(unittest.TestCase):
         m=fixture(); m['doors']=[{'at':[7,2.5],'orientation':90,'opening':'single',
             'provenance':{'confidence':'inferred','source_span':'fixture door'}}]
         self.assertTrue(validate(m))
-        self.assertIn('>D</text>', render(m))
+        self.assertIn('data-door-type="single"', render(m))
 
     def test_invalid_door_orientation(self):
         m=fixture(); m['doors']=[{'at':[7,2.5],'orientation':360}]
@@ -58,7 +58,7 @@ class GeometryTests(unittest.TestCase):
         with self.assertRaises(ValueError): validate(m)
 
     def test_structured_wall_and_scale(self):
-        m=fixture(); m['walls']=[{'from':[7,2],'to':[7,3],
+        m=fixture(); m['doors']=[]; m['walls']=[{'from':[7,2],'to':[7,3],
             'provenance':{'confidence':'confirmed'}}]
         m['scale']={'units_per_grid':5,'unit':'feet'}
         self.assertTrue(validate(m))
@@ -68,6 +68,12 @@ class GeometryTests(unittest.TestCase):
         for t in THEMES:
             render(m,t)
             self.assertEqual((m['regions'],m['walls'],m['features'],m['labels']), expected)
+
+    def test_theme_specific_symbol_variants_are_presentation_only(self):
+        m=self.architectural_fixture(); m['features']=[{'kind':'stairs','at':[4,4]}]
+        technical=render(m,'technical'); classic=render(m,'classic-blue')
+        self.assertIn('data-symbol-variant="technical"',technical); self.assertIn('data-symbol-variant="classic"',classic)
+        self.assertEqual(digest(m),digest(self.architectural_fixture() | {'features':[{'kind':'stairs','at':[4,4]}]}))
 
     def test_missing_fields_are_validation_errors(self):
         with self.assertRaises(ValueError): validate({'schema_version':1})
@@ -115,6 +121,18 @@ class GeometryTests(unittest.TestCase):
     def test_png_pipeline_starts_from_canonical_svg(self):
         from render_png import svg_document
         m=self.architectural_fixture(); self.assertEqual(svg_document(m,'classic-blue'),render(m,'classic-blue'))
+
+    def test_png_raster_dimensions_follow_canonical_svg(self):
+        from io import BytesIO
+        from render_png import rasterize
+        from PIL import Image
+        m=self.architectural_fixture(); svg=render(m,'technical'); png=Image.open(BytesIO(rasterize(m,'technical')))
+        root=ET.fromstring(svg); self.assertEqual(png.size,(int(float(root.attrib['width'])),int(float(root.attrib['height']))))
+
+    def test_normalize_winding_preserves_geometry_and_reverses_hole(self):
+        m=self.architectural_fixture(); m['regions'][0]['points'].reverse(); m['regions'][0]['holes'][0].reverse()
+        normalized=normalize_winding(m); self.assertGreater(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(normalized['regions'][0]['points'],normalized['regions'][0]['points'][1:]+normalized['regions'][0]['points'][:1])),0)
+        self.assertLess(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(normalized['regions'][0]['holes'][0],normalized['regions'][0]['holes'][0][1:]+normalized['regions'][0]['holes'][0][:1])),0)
 
     def test_schema_accepts_runtime_architectural_fixture(self):
         try:

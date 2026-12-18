@@ -80,3 +80,11 @@
 - Updated the package symlink-escape test to use a Windows junction fallback when symlink privilege is unavailable; security coverage now passes without skipping.
 - RC validation: geometry 27/27, RPG tools 5/5, package tests 9/9. Private Floor 1 regenerated under `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v03-rc` using CairoSVG, with side-by-side comparison, validation report, source uncertainty report and manifest.
 - Next action: independent RC review and final release decision. Do not begin Floors 2–4, player maps or VTT exports.
+
+## 2026-12-17 — v0.4 cartographic style engine
+- Started from RC commit `3eb3bf9`. Expanded themes into configurable publication systems with four accepted styles: classic-blue, monochrome, parchment and technical. Added symbol variants, theme-specific line weights/textures/typography, generated legends, borders, titles and metadata-gated north/scale indicators.
+- Normalized polygon winding, retained nonzero-winding union/hole rendering, corrected door alignment/state styling, and kept wall openings independent from doors. Production PNGs now rasterize the canonical SVG through CairoSVG; no simplified fallback is used.
+- Added synthetic rights-cleared regression coverage for rectangular/circular/diagonal geometry, doors, secret doors, stairs, pillars, pools and other environmental symbols. Geometry/theme invariance and SVG-to-PNG dimensions pass.
+- Focused geometry suite: 30/30. Full package/tool suites and `git diff --check` are recorded in the v0.4 evaluation report. Supported environment remains repository-local `.venv-rc` with Python 3.14.2, Shapely 2.2.0, CairoSVG 2.9.1, Pillow 12.3.0 and jsonschema 4.26.0; system Python was not changed.
+- Private milestone artifacts are under `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v04-style-engine`, preserving prior milestones. Synthetic geometry hash: `42b64d103d8458d97f21e760868c82eae9f4f21de025f751af9d0e2fb148cf68`; Floor 1 draft hash: `42af94a1908726db28b1fa78217583619f4a25f06d6d8fd90f8d777f032555fd`.
+- Visual review found all four styles render the same Floor 1 geometry; source uncertainty and physical/navigation adjacency limitations remain documented. No additional floors, player maps or VTT exports were started.

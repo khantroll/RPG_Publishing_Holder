@@ -1,44 +1,44 @@
 {
-  "classic-blue": [
-    "#367e9c",
-    "#ffffff",
-    "#367e9c",
-    "#a5c6d1",
-    "solid"
-  ],
-  "monochrome": [
-    "#dedbd4",
-    "#ffffff",
-    "#222222",
-    "#cccccc",
-    "solid"
-  ],
-  "old-school-ink": [
-    "#f3f0e9",
-    "#ffffff",
-    "#272522",
-    "#c9c7c2",
-    "hatch"
-  ],
-  "parchment": [
-    "#b69a70",
-    "#f3e4c3",
-    "#705334",
-    "#c8b18a",
-    "paper"
-  ],
-  "technical": [
-    "#183545",
-    "#dcecf0",
-    "#24566c",
-    "#a0c4ce",
-    "solid"
-  ],
-  "tactical": [
-    "#303538",
-    "#858786",
-    "#25282a",
-    "#a6a8a6",
-    "solid"
-  ]
+  "classic-blue": {
+    "background": "#2f7897", "floor": "#ffffff", "ink": "#2f7897", "grid": "#9fc5d1",
+    "wall_width": 3.2, "outline_width": 0, "grid_width": 0.65, "grid_visible": true,
+    "grid_opacity": 1, "texture": "solid", "label_family": "Georgia, serif", "label_size": 17,
+    "label_weight": "bold", "border": true, "legend_fill": "#ffffff", "legend_header": "#2f7897",
+    "north_color": "#2f7897", "symbol_scale": 1.0, "symbol_variant": "classic"
+  },
+  "monochrome": {
+    "background": "#e1dfda", "floor": "#ffffff", "ink": "#202020", "grid": "#c6c6c6",
+    "wall_width": 4.0, "outline_width": 1.5, "grid_width": 0.55, "grid_visible": true,
+    "grid_opacity": 0.9, "texture": "hatch", "label_family": "Georgia, serif", "label_size": 17,
+    "label_weight": "bold", "border": true, "legend_fill": "#ffffff", "legend_header": "#202020",
+    "north_color": "#202020", "symbol_scale": 1.0, "symbol_variant": "mono"
+  },
+  "parchment": {
+    "background": "#b79a6e", "floor": "#f2e2bf", "ink": "#694c2f", "grid": "#c7ae86",
+    "wall_width": 4.2, "outline_width": 1.2, "grid_width": 0.55, "grid_visible": true,
+    "grid_opacity": 0.72, "texture": "paper", "label_family": "Georgia, serif", "label_size": 17,
+    "label_weight": "bold", "border": true, "legend_fill": "#f2e2bf", "legend_header": "#694c2f",
+    "north_color": "#694c2f", "symbol_scale": 1.0, "symbol_variant": "parchment"
+  },
+  "technical": {
+    "background": "#102f43", "floor": "#dcecf0", "ink": "#153f58", "grid": "#6fabbc",
+    "wall_width": 2.2, "outline_width": 1.0, "grid_width": 0.5, "grid_visible": true,
+    "grid_opacity": 0.8, "texture": "technical", "label_family": "Arial, sans-serif", "label_size": 15,
+    "label_weight": "bold", "border": true, "legend_fill": "#dcecf0", "legend_header": "#153f58",
+    "north_color": "#dcecf0", "symbol_scale": 0.9, "symbol_variant": "technical"
+  },
+  "old-school-ink": {
+    "background": "#f2efe7", "floor": "#fffef9", "ink": "#292722", "grid": "#c8c4ba",
+    "wall_width": 3.0, "outline_width": 1.0, "grid_width": 0.5, "grid_visible": true,
+    "grid_opacity": 0.7, "texture": "crosshatch", "label_family": "Georgia, serif", "label_size": 16,
+    "label_weight": "bold", "border": true, "legend_fill": "#fffef9", "legend_header": "#292722",
+    "north_color": "#292722", "symbol_scale": 1.0, "symbol_variant": "ink"
+  },
+  "tactical": {
+    "background": "#303538", "floor": "#858786", "ink": "#25282a", "grid": "#a6a8a6",
+    "wall_width": 3.0, "outline_width": 1.0, "grid_width": 0.55, "grid_visible": true,
+    "grid_opacity": 1, "texture": "solid", "label_family": "Arial, sans-serif", "label_size": 15,
+    "label_weight": "bold", "border": true, "legend_fill": "#858786", "legend_header": "#25282a",
+    "north_color": "#ffffff", "symbol_scale": 1.0, "symbol_variant": "tactical"
+  }
 }
