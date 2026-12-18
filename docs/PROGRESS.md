@@ -62,3 +62,7 @@
 - Added private artifact `artifacts/milestones/floor-1/black-pyramid-floor-1.json`, three SVGs, three PNGs and a side-by-side preview. Draft geometry hash: `42af94a1908726db28b1fa78217583619f4a25f06d6d8fd90f8d777f032555fd`.
 - The Floor 1 map is explicitly inferred/referee-only. Room extents and door orientations are unresolved; no physical scale or player/VTT safety is claimed. PNGs were rendered with local Pillow 12.3.0; SVGs use the deterministic renderer.
 - Checks run: geometry 14/14 after review fixes, private Floor 1 validation pass, SVG generation pass, PNG generation pass and visual inspection of classic-blue/parchment/side-by-side output. Independent review completed; findings on schema predicates and topology remain documented limitations. Source commit: the final commit on `main` for this entry (see `git log --oneline`).
+
+## 2026-12-17 — v0.3 Alpha cloud review
+- Static review of a798b04 recorded in evaluations/runs/2026-12-17-v03-alpha-review/README.md. Floor holes, real door openings, topology, raster parity and schema/runtime consistency remain blockers. Private renders not inspected and tests not independently rerun in cloud session.
+- Next: v0.3 Beta geometry correctness gates in review; use synthetic fixtures then re-review private Floor 1. No infrastructure changes.
