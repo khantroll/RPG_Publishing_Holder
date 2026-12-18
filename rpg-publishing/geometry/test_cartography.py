@@ -116,6 +116,10 @@ class GeometryTests(unittest.TestCase):
         m=self.architectural_fixture(); m['connections'].append({'from':'west','to':'east','kind':'clue'})
         self.assertEqual(adjacency(m)['west'],['east'])
 
+    def test_typed_secret_door_is_not_traversable_adjacency(self):
+        m=self.architectural_fixture(); m['doors'][0]['type']='secret'; m['doors'][0].pop('opening', None); m['connections']=[]
+        self.assertEqual(adjacency(m)['west'], [])
+
     def test_physical_adjacency_is_separate_from_declared_links(self):
         m=self.architectural_fixture(); self.assertEqual(physically_validated_adjacency(m)['west'],['east'])
 

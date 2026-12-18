@@ -247,7 +247,8 @@ def adjacency(m, traversable_only=True):
     for door in m.get('doors', []):
         wall = walls.get(door.get('wall_id'))
         regions = wall.get('regions', []) if isinstance(wall, dict) else []
-        if door.get('opening') != 'secret' and len(regions) == 2:
+        door_type = door.get('type') or door.get('opening')
+        if door_type != 'secret' and len(regions) == 2:
             result[regions[0]].add(regions[1]); result[regions[1]].add(regions[0])
     return {key: sorted(value) for key, value in result.items()}
 
@@ -290,7 +291,7 @@ def render(m, theme='classic-blue', legend=True):
     esc = html.escape; title = esc(m['title']); bg = style['background']; floor = style['floor']; ink = style['ink']; grid = style['grid']
     presentation = m.get('presentation', {}); kinds = sorted({f['kind'] for f in m['features']})
     door_legend = sorted({(d.get('type') or ('single' if d.get('opening') in (None, 'locked') else d.get('opening')), d.get('state', 'locked' if d.get('opening') == 'locked' else 'closed')) for d in m.get('doors', [])})
-    indicators = int(bool(presentation.get('north_arrow'))) + int(bool(presentation.get('scale_bar')))
+    indicators = int(bool(presentation.get('north_arrow') and presentation.get('north_evidence'))) + int(bool(presentation.get('scale_bar')))
     items = kinds + [f'door: {a} ({b})' for a, b in door_legend]
     W = w*s + 2*pad; H = h*s + 2*pad; cols = max(1, int(W // 150)); rows = math.ceil(len(items) / cols) if items else 0
     extra = (44 + rows*26 + indicators*20) if legend else 0

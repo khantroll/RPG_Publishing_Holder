@@ -19,10 +19,10 @@ Validation from the repository root:
 
 ```powershell
 $py='.\.venv-rc\Scripts\python.exe'
-& $py rpg-publishing/geometry/test_cartography.py  # 34 tests, OK
+& $py rpg-publishing/geometry/test_cartography.py  # 35 tests, OK
 & $py rpg-publishing/tools/test_rpg.py             # 5 tests, OK
 & $py -m unittest discover -s tests                # 9 tests, OK
 git diff --check                                   # clean
 ```
 
-The geometry suite includes deterministic pixel comparisons of repeated CairoSVG rasterizations for all four publication styles. Synthetic and Floor 1 comparison sheets were inspected after regeneration. Floor 1 remains an inferred, referee-only reconstruction; unresolved source details and physical adjacency limitations remain unchanged.
+The geometry suite includes deterministic pixel comparisons of repeated CairoSVG rasterizations for all four publication styles and regression coverage ensuring typed secret doors do not become traversable adjacency. Synthetic and Floor 1 comparison sheets were inspected after regeneration. Floor 1 remains an inferred, referee-only reconstruction; unresolved source details and physical adjacency limitations remain unchanged.

@@ -93,4 +93,4 @@
 ## 2026-12-17 — v0.4.1 visual refinement
 - Removed theme polygon-outline seams so explicit architectural walls remain consistent, tightened grid and wall weights, improved title/legend composition, and added graphical door legend entries.
 - Added deterministic CairoSVG pixel-regression coverage for all four styles and a proof renderer producing letter/A4 PDFs. Regenerated full-resolution individual maps, comparison sheets and print proofs for synthetic and private Floor 1 artifacts.
-- Validation: geometry 34/34, RPG tools 5/5, package tests 9/9, diff check clean. Evaluation: `evaluations/runs/2026-12-17-v041-visual-refinement/README.md`. No remaining Black Pyramid floors, player maps or VTT exports were started.
+- Validation: geometry 35/35, RPG tools 5/5, package tests 9/9, diff check clean. Typed secret-door adjacency is explicitly covered. Evaluation: `evaluations/runs/2026-12-17-v041-visual-refinement/README.md`. No remaining Black Pyramid floors, player maps or VTT exports were started.
