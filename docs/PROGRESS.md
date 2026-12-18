@@ -114,3 +114,9 @@
 - Added strict PDF fidelity validation: token count, exact ordered sequence and exactly one occurrence; a failed check raises and prevents successful publication build. Added full-resolution representative page previews for each edition.
 - Added explicit wall, door and feature glyph traces for inn ASCII maps without inventing closed floor polygons or navigation.
 - Validation: geometry 37/37, publication tools 7/7, RPG tools 5/5, package tests 9/9, skill packages 19/19. Private r3 milestone: `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v052-final-publication-r3`. Renderer: Chrome headless vector PDF fallback; WeasyPrint remains declared but native GTK libraries are unavailable on this Windows host. Vendor PDF/X, ICC, bleed and press checks remain unverified because no printer contract was supplied.
+
+## 2026-12-18 — v0.5.3 design sample and rendering fix
+- Found that v0.5.2 maps were blank in all three editions because of an invalid `<g>` inside `clipPath`; fixed in `cartography.py`. Corrected all bookmark destinations and the Chrome shutdown hang. Final-PDF map and bookmark checks now stop a bad build.
+- Added `design_sample.py` and `design_sample.css`: six pages, 300 dpi PNGs, one PDF and a verification report. Private output: `artifacts/milestones/v053-design-review/sample`. Evaluation: `evaluations/runs/2026-12-18-v053-design-review/README.md`.
+- Validation: geometry 38/38, publication and RPG tools 15/15, package tests 9/9, skill packages 19/19. The full adventure was not rebuilt.
+- Next: owner approves or changes the six designs. Then fix room 1 and door placement in the canonical Floor 1 data, render all maps again and apply the design to the full adventure. No v0.6 or VTT work.
