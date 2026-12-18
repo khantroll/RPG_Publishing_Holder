@@ -94,3 +94,9 @@
 - Removed theme polygon-outline seams so explicit architectural walls remain consistent, tightened grid and wall weights, improved title/legend composition, and added graphical door legend entries.
 - Added deterministic CairoSVG pixel-regression coverage for all four styles and a proof renderer producing letter/A4 PDFs. Regenerated full-resolution individual maps, comparison sheets and print proofs for synthetic and private Floor 1 artifacts.
 - Validation: geometry 35/35, RPG tools 5/5, package tests 9/9, diff check clean. Typed secret-door adjacency is explicitly covered. Evaluation: `evaluations/runs/2026-12-17-v041-visual-refinement/README.md`. No remaining Black Pyramid floors, player maps or VTT exports were started.
+
+## 2026-12-17 — v0.5 Black Pyramid source collection
+- Started from `08276b5`. Recovered and verified the original manuscript and pilot source-grid JSON/SVG maps for Pyramid Floors 1–4 from the private publishing ZIP. Built a private collection with all four styles, high-resolution PNGs, editable SVGs, comparison sheets, four inn maps and three complete source-text edition PDFs.
+- Added reusable `black_pyramid_collection.py` and `publish_black_pyramid.py` tooling. Source text and source-grid traces remain private; only code/tests/non-sensitive documentation are committed.
+- Canonical polygon maps for Floors 2–4 and inns are explicitly inferred review placeholders around confirmed keyed labels and glyph locations. They are not certified architectural reconstructions. Floor 1 ambiguities, physical scale, wall attachment and inter-floor topology remain documented in the private source-fidelity report.
+- Validation: geometry/collection tests 36/36, RPG tools 5/5, package tests 9/9, all 8 private canonical maps validated, Python compilation and diff check passed. Private milestone: `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v05-complete-black-pyramid`.
