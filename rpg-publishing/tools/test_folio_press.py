@@ -46,6 +46,27 @@ class PressTests(unittest.TestCase):
             map_check(page,[path],errors)
             self.assertTrue(errors)
 
+    def test_sparse_plan_needs_distinct_visible_copies(self):
+        with tempfile.TemporaryDirectory() as folder, pdf.open() as doc:
+            path=Path(folder)/'plan.png'
+            plan=Image.new('RGB',(120,120),'white')
+            plan.paste('black',(30,30,90,34))
+            plan.save(path)
+            page=doc.new_page()
+            rect=pdf.Rect(50,50,170,170)
+            page.insert_image(rect,filename=str(path))
+            errors=[]
+            map_check(page,[path,path],errors)
+            self.assertEqual(errors,['page 1: missing or changed map plan.png'])
+            page.insert_image(pdf.Rect(200,50,320,170),filename=str(path))
+            page=doc.reload_page(page)  # Drop cached pre-insertion image metadata.
+            errors.clear()
+            map_check(page,[path,path],errors)
+            self.assertFalse(errors)
+            page.draw_rect(rect,fill=(1,1,1),color=None)
+            map_check(page,[path,path],errors)
+            self.assertEqual(errors,['page 1: printed map mismatch plan.png'])
+
     def test_missing_navigation_and_spoilers_fail(self):
         with tempfile.TemporaryDirectory() as folder:
             dest=Path(folder)/'doc.pdf'

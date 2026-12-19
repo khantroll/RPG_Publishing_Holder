@@ -171,27 +171,31 @@ def compile_book(pages, css, folder, name, author, chrome):
 
 
 def map_check(page, files, errors):
-    images = page.get_image_info(xrefs=True)
+    images = list(page.get_image_info(xrefs=True))
     checks = []
     for path in files:
         with Image.open(path) as im:
             ref = im.convert('RGB')
-        for img in images:
+        for index, img in enumerate(images):
             if (img['width'],img['height']) != ref.size or not img['xref']:
                 continue
             pix = pdf.Pixmap(page.parent, img['xref'])
             if pix.n != 3 or pix.samples != ref.tobytes():
                 continue
             rect = pdf.Rect(img['bbox'])
-            if rect not in page.rect or abs(rect.width/rect.height-ref.width/ref.height)>.005:
+            if rect.is_empty or rect not in page.rect or abs(rect.width/rect.height-ref.width/ref.height)>.005:
                 continue
             pix = page.get_pixmap(matrix=pdf.Matrix(4,4),clip=rect)
             seen = Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
             delta = ImageChops.difference(seen.resize(ref.size,Image.Resampling.BOX),ref)
             mean = max(ImageStat.Stat(delta).mean)
             checks.append(dict(file=path.name,mean_error=round(mean,3),ppi=round(72*ref.width/rect.width)))
-            if mean>28:
+            # A white overlay can score very well on mostly empty line drawings.
+            # Require a clear improvement over blank paper as well as low error.
+            ink = max(255-channel for channel in ImageStat.Stat(ref).mean)
+            if mean>28 or mean>=ink*0.65:
                 errors.append(f'page {page.number+1}: printed map mismatch {path.name}')
+            images.pop(index)
             break
         else:
             errors.append(f'page {page.number+1}: missing or changed map {path.name}')
