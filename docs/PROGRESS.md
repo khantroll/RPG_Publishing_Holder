@@ -114,3 +114,10 @@
 - Added strict PDF fidelity validation: token count, exact ordered sequence and exactly one occurrence; a failed check raises and prevents successful publication build. Added full-resolution representative page previews for each edition.
 - Added explicit wall, door and feature glyph traces for inn ASCII maps without inventing closed floor polygons or navigation.
 - Validation: geometry 37/37, publication tools 7/7, RPG tools 5/5, package tests 9/9, skill packages 19/19. Private r3 milestone: `D:\AgentDevelopment\Projects\RPG_Publishing_Holder\artifacts\milestones\v052-final-publication-r3`. Renderer: Chrome headless vector PDF fallback; WeasyPrint remains declared but native GTK libraries are unavailable on this Windows host. Vendor PDF/X, ICC, bleed and press checks remain unverified because no printer contract was supplied.
+
+
+## 2026-12-19 - Independent publication benchmark
+
+Branch crypt-independent-benchmark starts from main 6b136fd. Commits 4f8c1c9 and 0a2fef9 add rpg-publishing/tools/folio_press.py and test_folio_press.py. The standalone HTML compiler, lossless indexed drawing trace, navigation checks and printed-map comparisons use no existing manuscript-specific imports. The initial proof and corrected delivery were retained separately outside Git.
+
+Ran python scripts/package_manager.py validate (19/19), installed both publishing packs for Codex and confirmed unchanged plans. Ran python -m unittest discover -s with rpg-publishing/tools (13), rpg-publishing/geometry (37) and tests (9). All 59 passed. The private make.py and verify_delivery.py checks passed on the final 28-page digital proof. The archive was read back against the manifest. Exact commands, design decisions and limitations appear in evaluations/runs/2026-12-19-independent-benchmark/README.md. No open delivery blocker. Next action for maintainers is to review the isolated branch against main. Keep the private material out of public fixtures.

@@ -52,3 +52,8 @@ Each milestone: focused tests, visual evidence, versions, hashes, limitations an
 - [x] Private artifact sync, workstation to server, verified with a synthetic file.
 - [x] Independent Forgejo backup and repository test restore (one-off; full application restore not tried).
 - [x] Restore private Black Pyramid source, pilot outputs and reference images and verify hashes (later Floor 1 draft and six-theme renders still missing).
+
+
+## Independent publication benchmark - 2026-12-19
+
+Completed the private digital proof and added reusable HTML page, diagram and closed-PDF checks on crypt-independent-benchmark (4f8c1c9, 0a2fef9). See evaluations/runs/2026-12-19-independent-benchmark/README.md for the commands and limits of the 59-test run. Review the isolated toolkit changes before adoption. File-specific import, design, source reconciliation and manual cartographic decisions stay with each private edition. The benchmark does not change previous milestones or start VTT work.
