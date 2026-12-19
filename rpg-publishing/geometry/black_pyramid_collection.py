@@ -4,13 +4,14 @@ The ZIP's source-grid maps are preserved verbatim. Polygonal rooms and symbols
 are deliberately marked inferred because the ASCII source does not establish
 all wall intervals, room extents, scale or topology.
 """
-import argparse, copy, json, re, zipfile
+import argparse, copy, hashlib, json, re, zipfile
 from pathlib import Path
 
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import polygonize, unary_union
 
 from cartography import render, THEMES
+from source_plates import trace
 from render_png import rasterize
 import cairosvg
 
@@ -137,9 +138,13 @@ def extract(zip_path, output):
             raw = json.loads(archive.read(f'maps/floor-{floor}.json'))
             (maps_dir/f'floor-{floor}-source-grid.json').write_text(json.dumps(raw,indent=2)+'\n',encoding='utf-8')
             source_svg_text = archive.read(f'maps/floor-{floor}-classic.svg').decode('utf-8')
-            (maps_dir/f'floor-{floor}.json').write_text(json.dumps(traced_map(raw,source_svg_text,floor),indent=2)+'\n',encoding='utf-8')
-            for theme in ('classic-blue','monochrome','parchment','technical'):
+            digest = hashlib.sha256(source_text).hexdigest()
+            if digest == 'a1c422ab23af901f69ff6e60b87fa13299f8c568c85b3042b13130ba02f26fd9':
+                traced = trace(source_text.decode('utf8').splitlines(), f'floor-{floor}', digest)
+            else:
                 traced = traced_map(raw, source_svg_text, floor)
+            (maps_dir/f'floor-{floor}.json').write_text(json.dumps(traced,indent=2)+'\n',encoding='utf-8')
+            for theme in ('classic-blue','monochrome','parchment','technical'):
                 svg = render(traced,theme)
                 (maps_dir/f'floor-{floor}-{theme}.svg').write_text(svg,encoding='utf-8')
                 (maps_dir/f'floor-{floor}-{theme}.png').write_bytes(rasterize(traced,theme,2))

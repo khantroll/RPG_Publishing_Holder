@@ -1,0 +1,116 @@
+/* Letter masters. Keep the approved 4x print grid and typographic roles. */
+.columns.flow { column-fill:balance; font-size:10pt; line-height:13.15pt }
+.flow p { margin-bottom:4pt }
+.flow p+p { text-indent:0 }
+.flow h3, .flow h2 { color:var(--deep); break-after:avoid }
+.flow h3 { font-size:12pt; line-height:14pt; margin:6pt 0 4pt }
+.flow h3:first-child { margin-top:0 }
+.flow .room { margin:7pt 0 4pt }
+.flow .room:first-child { margin-top:0 }
+.flow .room h2 { font-size:13.2pt; line-height:15pt }
+.flow .room b { width:auto; min-width:24pt; padding:0 3pt }
+.flow .cue, .flow .stat, .flow .term, .flow blockquote { break-inside:avoid; padding:6pt 8pt; margin:5pt 0; background:var(--tint) }
+.flow .stat { font:9.8pt/12pt Label; border-top:1pt solid var(--blue) }
+.flow blockquote { border-left:2pt solid var(--blue); font-style:italic }
+.flow .term { background:none; border-top:.6pt solid var(--line); padding:4pt 0 }
+.flow strong { color:var(--deep) }
+.fields { font-size:9pt; line-height:11pt; margin:6pt 0; break-inside:avoid }
+.fields td { padding:2pt 4pt; border-bottom:.5pt solid var(--line) }
+.fields tr:nth-child(odd) { background:var(--tint) }
+.fields td:first-child { font:9.6pt/11pt Label; color:var(--deep) }
+pre { font:9.4pt/11pt Consolas; break-inside:avoid; margin:6pt 0; color:var(--deep) }
+.flow pre { font-size:7.15pt; line-height:9pt; background:var(--tint); padding:5pt }
+.flow .figure { font-size:10pt; line-height:12pt; padding-left:20pt }
+.flow .verse { margin:5pt 0; break-inside:avoid }
+.flow .verse i { color:var(--deep) }
+.flow .verse p { margin:0 }
+.flow .verse b { font-family:Label; font-weight:normal }
+.flow .summary { margin:5pt 0; break-inside:avoid }
+.flow .summary p { font-size:9.5pt; line-height:12pt }
+.flow .summary h3 { border-bottom:1pt solid var(--blue); padding-bottom:3pt }
+.flow .initial:first-letter { float:left; color:var(--blue); font:700 32pt/30pt "Bookman Old Style"; margin-right:4pt }
+.flow.dense { font-size:9.4pt; line-height:12.2pt }
+.flow.dense p { margin-bottom:2pt }
+.flow.loose { font-size:10.8pt; line-height:14.8pt }
+.flow.loose p { margin-bottom:6pt }
+.overview { display:grid; grid-template-columns:1fr 1fr; gap:20pt }
+.overview h2,.insets h2 { color:var(--deep); font-size:15pt; line-height:18pt; margin:0 0 8pt }
+.overview p { font-size:10pt; line-height:13pt; margin-bottom:6pt }
+.locator { display:flex; justify-content:space-between; border-bottom:.5pt solid var(--line); padding:3pt 0; font-size:10.1pt; line-height:13pt }
+.locator b { font-family:Label; color:var(--blue) }
+.overview aside { margin-top:16pt; background:var(--tint); padding:12pt }
+.inset { position:absolute }
+.inset svg { width:100%; height:100% }
+.insetcopy { position:absolute; left:36pt; right:36pt; display:grid; grid-template-columns:1fr 1fr; gap:20pt }
+.insetcopy h2 { font-size:16pt; line-height:19pt; margin-bottom:6pt }
+.insetcopy p { font-size:10.5pt; line-height:14pt; margin-bottom:6pt }
+.index { position:absolute; left:36pt; right:36pt; top:497pt }
+.index h2 { font-size:14pt; line-height:18pt; border-bottom:1pt solid; padding-bottom:4pt; margin-bottom:7pt }
+.index ul { list-style:none; columns:3; column-gap:14pt; font-size:10.4pt; line-height:13pt }
+.index li { display:flex; gap:5pt; margin-bottom:4pt; break-inside:avoid }
+.index li b { min-width:15pt; font-family:"Bookman Old Style" }
+.index li span { flex:1 }
+.index li em { font:10pt Label }
+.index p { font-size:10pt; line-height:13pt; margin-top:9pt }
+.index .legend { border-top:.6pt solid; padding-top:7pt; font:10pt/13pt Label }
+.plate .head .label { font-size:11pt; padding-bottom:3pt }
+.plate .opening { position:absolute; top:453pt; left:295pt; width:140pt; text-align:center }
+.ledger { columns:2; column-gap:20pt }
+.ledger article { break-inside:avoid; margin-bottom:14pt }
+.ledger h2 { font-size:13pt; line-height:16pt; color:var(--deep); border-bottom:1pt solid var(--blue); padding-bottom:3pt }
+.ledger pre { font-size:10pt; line-height:11.7pt }
+.ledger p { margin:4pt 0 }
+.short .letter { top:180pt }
+.short .letter h2 { color:var(--deep); font-size:21pt; line-height:26pt; margin:0 0 24pt }
+.short .letter table { font:11pt/16pt "Palatino Linotype"; margin-bottom:24pt }
+.short .letter td { padding:4pt }
+.short .letter:after { content:""; display:block; margin:28pt auto; width:40pt; height:9pt; border-top:2pt solid; border-bottom:.6pt solid }
+.quick td,.quick th { padding:2.1pt 4pt 2.1pt 0 }
+.quick section+section { margin-top:8pt }
+.quick .howl td:nth-child(n+4) { width:74pt }
+.monochrome { --blue:#303030; --deep:#111; --ink:#101010; --tint:#f0f0f0; --line:#999 }
+.monochrome .band { background:white; color:#151515; border-top:6pt solid; border-bottom:3pt double; padding-top:.28in }
+.monochrome .band .label { letter-spacing:1.2pt }
+.monochrome .room b { background:white; color:black; border:1pt solid; line-height:23pt }
+.monochrome .stat,.monochrome blockquote,.monochrome .item { background:white; border:1pt solid; border-left:3pt double }
+.monochrome .plate { background:white; color:#171717 }
+.monochrome .plate .folio,.monochrome .letter { color:#222 }
+.monochrome .flag i { background:white!important; border-right:.5pt solid }
+.monochrome .flag i:nth-child(odd) { background:#333!important }
+.monochrome .flag { display:none }
+.monochrome .board { border:3pt double black; background:white; color:black }
+.monochrome .spells .cast { color:#555 }
+.parchment { --blue:#633923; --deep:#522618; --ink:#2c1c15; --tint:#efe0be; --line:#b39669 }
+.parchment .page:not(.cover):not(.plate) { background:linear-gradient(105deg,#f3e4c5,#fffbeb 35%,#fff7de 80%,#efddba) }
+.parchment .band { background:linear-gradient(100deg,#442016,#753a23); border-bottom:5pt double #d5b776; color:#fff9e8 }
+.parchment .band .label { color:#ffdf9d; letter-spacing:.9pt }
+.parchment .room b { border-radius:50%; outline:1pt solid #a77e3b; outline-offset:1pt }
+.parchment .item,.parchment blockquote { border-block:2pt double #ad8241; border-left:0 }
+.parchment .plate { background:#633923; color:#fff5de; box-shadow:inset 0 0 0 8pt #47271b,inset 0 0 0 9pt #c9a567 }
+.parchment .letter { color:#492817 }
+.parchment .flow .stat { border-bottom:1pt solid #ac874e }
+.parchment .spells .cast { color:#6e5842 }
+.ledger.inn { columns:auto; display:grid; grid-template-columns:1fr 1fr; column-gap:18pt; align-content:start; row-gap:16pt }
+.ledger.inn pre { font-size:8.4pt; line-height:10.9pt; white-space:pre-wrap }
+.ledger.inn h2 { font-size:12pt }
+.ledger.atlas pre { font-size:9pt; line-height:9.6pt }
+.ledger.atlas article { margin-bottom:10pt }
+.ledger.atlas article:nth-child(3) { break-before:column }
+.flow.mage { font-size:11pt; line-height:15pt }
+.mage .fields { font-size:10pt; line-height:14pt }
+.mage .fields td { padding:4pt }
+.engraving { position:absolute; bottom:68pt; left:118pt; width:376pt; height:105pt; background:var(--paper,#fff); color:var(--deep) }
+.parchment .engraving { background:none }
+.flow.loose,.flow.mage { column-rule:0 }
+.plate .index ul { column-rule:.5pt solid currentColor; column-gap:22pt }
+.plate .index li em { padding-left:4pt }
+.plate .index p { max-width:490pt }
+.plate .index .legend { max-width:none }
+.plate .index h2 { margin-bottom:11pt }
+.plate .index li { margin-bottom:5pt }
+.plate .index p { margin-top:13pt }
+.plate .index { top:492pt }
+.flow .matrix { font-size:7.1pt }
+
+.monochrome .cover h1 small { color:#ddd }
+.monochrome .cover .by,.monochrome .cover .for { color:#111 }

@@ -70,9 +70,9 @@ class FinalPdfTests(unittest.TestCase):
             for title in ('Contents', 'Canonical cartography'):
                 doc.new_page().insert_text((72, 90), title, fontsize=25)
             doc.set_toc([[1, 'Canonical cartography', 1]])
-            self.assertEqual(len(publish.bookmark_errors(doc)), 1)
+            self.assertEqual(len(publish.bookmark_errors(doc, ('Canonical cartography',))), 1)
             doc.set_toc([[1, 'Canonical cartography', 2]])
-            self.assertEqual(publish.bookmark_errors(doc), [])
+            self.assertEqual(publish.bookmark_errors(doc, ('Canonical cartography',)), [])
 
     @unittest.skipUnless(CHROME.exists(), 'Chrome is the PDF backend under test')
     def test_chrome_prints_canonical_map_like_cairosvg(self):

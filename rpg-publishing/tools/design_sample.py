@@ -263,15 +263,15 @@ ANCIENTS = [(14, 'Ancient Cloaker', ['50'], (794, 803)), (22, 'Ancient Cloaker a
 HAZARDS = [(9, 'Burning slime: ST vs poison or 1d4 hp a round. Also rooms 8, 10', (635, 640)),
            (11, 'Snake sigil: THAC0 9, ST vs spell or immobilized 1d4+12 days', (656, 672)),
            (11, 'Chest dart: 2d4 hp, ST vs poison for 1/2', (656, 688)),
-           (11, 'Breaking the mirror: 5d4 hp to anyone whose face it holds, no ST', (656, 763)),
+           (11, 'Breaking the mirror: 5d4 hp (no ST) to those whose image it holds. System-Shock required', (656, 763)),
            (12, 'After 1d4+2 rounds, fall up: 3d6, then up to 2 spikes, THAC0 5, 1d4+1', (769, 785)),
            (13, 'Electric eel: 3-24', (787, 792)),
            (15, 'From the second wrong answer: ST vs Breath Weapon or blind 1d10 rounds', (805, 845)),
-           (26, 'Tasting a jar or bowl: ST vs poison. Mixing can explode for 2d8', (966, 1003)),
+           (26, 'Tasting a jar or bowl: ST vs poison. Explosion: 2d8, ST vs wands for half', (966, 1003)),
            (28, 'Fire beam: 5d6, THAC0 8', (1045, 1054)), (30, 'Broken glass: 1d2 hp without strong shoes, Dexterity check', (1091, 1098)),
            (34, 'Acid pool: 2d4 hp a round', (1140, 1153)), (39, 'Acid pool: 3d4 hp a round, 1/2 with a save', (1271, 1273))]
 HOWLS = [('Hold Person', '5 segments', 'One target, ST vs spell at -5', 'Held 5 rounds, 5 a day', 'Held 25 rounds, 5 a day', (1323, 1328), (1481, 1486)),
-         ('Starball', '1 round', 'Stars roll to hit, ST vs spell for 1/2', '2d10 stars, 2d4 hp, 3 a day', '5d8 stars, 2d4+2 hp, 5 a day', (1330, 1338), (1488, 1496)),
+         ('Starball', '1 round', 'Stars roll to hit, ST vs spell for 1/2', '2d10 stars, 2d4 hp, THAC0 11, 3 a day', '5d8 stars, 2d4+2 hp, THAC0 7, 5 a day', (1330, 1338), (1488, 1496)),
          ('Deathhowl', '5 rounds', 'One target, ST vs deathmagic or turn to dust', 'If saved 5d10 hp, 1 a day', 'If saved 6d12 hp, 1 a day', (1340, 1351), (1498, 1509))]
 ALWAYS = [('Doors', "Look into the two holes at 6' to open a normal door. It sets off a Fire Trap, 1d4+12. Doors at 12, 15, 31 and 35 have their own rules.", (506, 1190)),
           ('Rooms', '8 to 10 meters high and unlit unless stated.', (501, 504)),
@@ -324,7 +324,7 @@ def quick(ms):
     hazards = ''.join(f'<tr><td class="num">{n}</td><td>{t}</td></tr>' for n, t, _ in HAZARDS)
     stripes = ''.join(f'<i style="background:{colours[c]}"></i>' for c in flag)
     return f'''<section class="page">{band("Added for this edition. The original text stays the authority.", HEADINGS[5])}<div class="body quick">
-<div><section><h2>Teleport pairs</h2>{section_diagram()}<p style="margin-top:5pt">Each pair works both ways.</p></section><section><h2>What opens what</h2>{keys}<div class="flag">{stripes}</div><p>{", ".join(flag)}</p></section><section><h2>Always true inside</h2>{always}</section></div>
+<div><section><h2>Teleport pairs</h2>{section_diagram()}<p style="margin-top:5pt">Both ways. Latched doors open out. Close the door to travel (room 8).</p></section><section><h2>What opens what</h2>{keys}<div class="flag">{stripes}</div><p>{", ".join(flag)}</p></section><section><h2>Always true inside</h2>{always}</section></div>
 <div><section><h2>Cloakers by room</h2><table><thead><tr><th></th><th></th><th>Hit points and tracking space</th></tr></thead>{foes}</table></section>
 <section><h2>The howl</h2><table class="howl"><thead><tr><th></th><th>Takes</th><th>Effect</th><th>Ancient</th><th>Chief</th></tr></thead>{howls}</table></section>
 <section><h2>Hazards by room</h2><table>{hazards}</table></section></div></div>{folio(6)}</section>'''
@@ -348,7 +348,7 @@ def expected_text(ms):
     rooms = ' '.join([heading(539), ms.text(540, 583), ms.text(586, 603), heading(606), ms.text(607, 610), heading(612), ms.text(613, 621), heading(623), ms.text(624, 633)])
     return {1: [ms.text(4), ms.text(7, 8), ms.text(10)], 2: [rooms],
             4: [flat(monsters(ms)), ms.text(1314)[1:], ms.text(1315, 1318)[1:], ms.text(1465, 1467), ms.text(1400), flat(scores), flat(combat), spells, ms.text(288, 290)],
-            5: [ms.text(294, 314)], 6: reference_text()}
+            5: [ms.text(294, 314)], 6: reference_text() + [ms.text(644).split()[0].replace('-', ', '), 'Both ways. Latched doors open out. Close the door to travel (room 8).', ' '.join(str(n) for pair in LINKS for n, _ in pair[:2])]}
 
 
 def reference_text():
@@ -398,6 +398,9 @@ def verify(doc, ms):
             count = occurrences(source_tokens(plain(text)), available)
             if count != 1:
                 problems.append(f'page {number}: passage {text[:30]!r} found {count} times')
+    expected_letter = ms.text(294, 314) + ' From The Black Pyramid of the Ancient Cloakers by R.J.H.A. Broekman'
+    if source_tokens(plain(doc[4].get_text())) != source_tokens(expected_letter):
+        problems.append('Unexpected player text')
     for page in doc:
         safe = page.rect + (25, 20, -25, -18)
         problems += [f'page {page.number+1}: {w[4]!r} outside the safe area' for w in page.get_text('words') if pymupdf.Rect(w[:4]) not in safe]

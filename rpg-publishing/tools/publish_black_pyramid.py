@@ -10,7 +10,7 @@ INNS = {
     'inn-ground': ['--------------------------','|          ===         -b|','|  ======       =      --|','|          ===     ---   |','\\               =  -a-   |','|  ======  ===     ---   |','|                        |','--------------------------'],
     'inn-first': ['--------------------------','| 1 | 2 | 3 | 4 | 5 | 6|b|','|-\\---\\---\\---\\---\\---\\--|','|                        |','|-\\----\\----\\-----\\----\\-|','| 7  | 8  | 9  | 10 | 11 |','|    |    |    |    |    |','--------------------------'],
     'inn-room-10': ['----\\----','|=     =|','|=  +  =|','|       |','|=x= = =|','|= = = =|','----w----'],
-    'inn-room-3': ['---/--','|=  =|','|=  =|']}
+    'inn-room-3': ['---/--','|=  =|','|=  =|','| == |','------']}
 
 def normalize(text): return re.sub(r'\s+', ' ', text.replace('\\n', ' ').replace('\x00', '').replace('\x1a', '')).strip()
 def extracted_source(text):
@@ -33,7 +33,7 @@ def fidelity_result(source, extracted):
     for i in range(0, len(available)-span+1):
         if available[i:i+span] == wanted[:span]: starts.append(i)
     exact=[i for i in starts if available[i:i+len(wanted)] == wanted]
-    return {'source_fidelity_pass':len(exact)==1, 'source_token_count':len(wanted), 'source_sequence_occurrences':len(exact), 'source_missing_or_reordered':len(exact)!=1}
+    return {'source_fidelity_pass':bool(wanted) and available==wanted, 'source_token_count':len(wanted), 'source_sequence_occurrences':len(exact), 'source_missing_or_reordered':not wanted or available!=wanted}
 def grid_map(text, name):
     rows=text.splitlines(); labels=[]; walls=[]; doors=[]; features=[]
     for y,row in enumerate(rows):
@@ -115,7 +115,14 @@ def chrome_pdf(html_path, pdf, timeout=120):
         process = subprocess.Popen([str(chrome), '--headless=new', '--disable-gpu', '--disable-extensions', '--no-pdf-header-footer', '--no-first-run', f'--user-data-dir={profile}', f'--print-to-pdf={pdf}', Path(html_path).resolve().as_uri()], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         deadline = time.monotonic() + timeout
         try:
-            while not (pdf.exists() and pdf.read_bytes()[-1024:].rstrip().endswith(b'%%EOF')):
+            while True:
+                try:
+                    with pdf.open('rb') as stream:
+                        stream.seek(max(0, pdf.stat().st_size - 1024))
+                        if stream.read().rstrip().endswith(b'%%EOF'):
+                            break
+                except (FileNotFoundError, PermissionError):
+                    pass  # Windows may lock the file until Chrome finishes writing.
                 if process.poll() is not None and not pdf.exists(): raise RuntimeError('Chrome exited without writing a PDF')
                 if time.monotonic() > deadline: raise TimeoutError(f'Chrome did not finish {pdf.name}')
                 time.sleep(.1)
@@ -139,7 +146,9 @@ def heading_page(doc, title, size=18):
              if ''.join(span['text'] for span in line['spans']).strip() == title and line['spans'][0]['size'] >= size]
     if len(pages) != 1: raise RuntimeError(f'Expected one heading for bookmark {title!r}, found pages {pages}')
     return pages[0]
-def bookmark_errors(doc):
+def bookmark_errors(doc, expected=BOOKMARKS):
+    if tuple(title for _, title, _ in doc.get_toc()) != tuple(expected):
+        return ['Missing, extra or reordered bookmarks']
     return [f'{title}: points to {page}, heading is on {heading_page(doc, title)}' for _, title, page in doc.get_toc() if page != heading_page(doc, title)]
 def add_toc(pdf):
     doc=fitz.open(pdf); doc.set_toc([[1, title, heading_page(doc, title)] for title in BOOKMARKS]); temp=Path(str(pdf)+'.tmp'); doc.save(temp); doc.close(); temp.replace(pdf)
