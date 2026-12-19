@@ -120,3 +120,7 @@
 - Added `design_sample.py` and `design_sample.css`: six pages, 300 dpi PNGs, one PDF and a verification report. Private output: `artifacts/milestones/v053-design-review/sample`. Evaluation: `evaluations/runs/2026-12-18-v053-design-review/README.md`.
 - Validation: geometry 38/38, publication and RPG tools 15/15, package tests 9/9, skill packages 19/19. The full adventure was not rebuilt.
 - Next: owner approves or changes the six designs. Then fix room 1 and door placement in the canonical Floor 1 data, render all maps again and apply the design to the full adventure. No v0.6 or VTT work.
+
+## 2026-12-18 — v0.5.4 complete publication
+
+Implementation 9e12e37 on PR #1 head 8ed9488. See evaluations/runs/2026-12-18-v054-complete/README.md for commands, skills, hashes, design decisions and review. The three private 37-page books passed the final checks and visual review. All 67 tests passed. Use artifacts/milestones/v054-complete/Black-Pyramid-v054-private.zip for the verified deliverables. Final folders are classic-blue, monochrome-final, parchment and reconciled. Other folders are intermediate evidence. Owner review of the complete books is next. No VTT work.

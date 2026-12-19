@@ -52,3 +52,8 @@ Each milestone: focused tests, visual evidence, versions, hashes, limitations an
 - [x] Private artifact sync, workstation to server, verified with a synthetic file.
 - [x] Independent Forgejo backup and repository test restore (one-off; full application restore not tried).
 - [x] Restore private Black Pyramid source, pilot outputs and reference images and verify hashes (later Floor 1 draft and six-theme renders still missing).
+
+## v0.5.4 checkpoint
+
+- [x] Complete the approved design across all three digital editions. Reconcile eight plans, check source, rules, player copy, printed maps and room locators. See evaluations/runs/2026-12-18-v054-complete/README.md.
+- [ ] Owner review of complete books. Preserve unresolved source scale and unprinted keys unless further evidence is supplied. Printer compliance and full game-state analysis remain separate. VTT remains deferred.
