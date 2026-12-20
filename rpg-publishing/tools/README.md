@@ -1,4 +1,6 @@
 # Optional local tools
+
+Benchmark-consolidation helpers (`pdf_review.py`, `source_fidelity.py`, `rebuild_check.py`, `handout_review.py`, `procedural_illustration.py` and `run_metadata.py`) are generic and source-independent. They do not parse Black Pyramid, Crypts or Stilldorf data.
 Python 3.10+, standard library. Run from repository root:
 ```sh
 python rpg-publishing/tools/rpg.py import-ascii map.txt map.json --id floor-1
