@@ -17,6 +17,15 @@ from run_metadata import RunMetadata
 
 
 class PdfReviewTests(unittest.TestCase):
+    def test_blank_pdf_is_not_searchable(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "blank.pdf"
+            document = pdf.open()
+            document.new_page()
+            document.save(path)
+            with self.assertRaises(ValueError):
+                validate_searchability(path)
+
     def test_sanitizer_preserves_navigation_and_attachment(self):
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
@@ -55,6 +64,13 @@ class FidelityTests(unittest.TestCase):
 
 
 class RebuildTests(unittest.TestCase):
+    def test_noop_rebuild_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            script = Path(folder) / "noop.py"
+            script.write_text("import sys\n")
+            with self.assertRaises(ValueError):
+                assert_clean_rebuild([sys.executable, str(script), "{output}"], folder)
+
     def test_two_fresh_builds_have_identical_trees(self):
         with tempfile.TemporaryDirectory() as folder:
             script = Path(folder) / "write.py"

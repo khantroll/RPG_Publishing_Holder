@@ -43,6 +43,8 @@ def run_clean_rebuild(command, workdir: str | Path, timeout: int = 300) -> dict:
                 })
             outputs.append(file_tree(output))
         first, second = outputs
+        if not first or not second:
+            raise ValueError("clean rebuild produced no files")
         differences = sorted(set(first) | set(second))
         differences = [path for path in differences if first.get(path) != second.get(path)]
         return {

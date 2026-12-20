@@ -111,9 +111,10 @@ def validate_searchability(path: str | Path, required_text=()) -> dict:
             missing.append({"text": token})
     document.close()
     result = {
-        "passed": not missing and not ligatures and not replacement,
+        "passed": bool(sum(pages)) and not missing and not ligatures and not replacement,
         "pages": len(pages),
         "text_characters": sum(pages),
+        "empty_text": not bool(sum(pages)),
         "missing": missing,
         "ligatures": ligatures,
         "replacement_character_pages": replacement,

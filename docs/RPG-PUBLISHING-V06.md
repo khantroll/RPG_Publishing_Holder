@@ -6,7 +6,7 @@ This release candidate consolidates lessons from the completed Black Pyramid, Cr
 
 The private comparative report records Enhanced at 28m29s (2026-12-19 17:15:50–17:44:19 CST) and Control at 1h07m12s (2026-12-20 07:02:10–08:09:22 CST). Enhanced used Sonnet 5.5 then Opus 5.5; Control used Opus 5.5. Neither run recorded tokens, cost or complete resource totals. Enhanced reported 86/86 prose blocks, 80 bookmarks, 263 links and one embedded attachment; Control reported 617/617 appendix lines, 422/447 exact sentences after documented corrections, 60 bookmarks and 210 links. Both produced 33-page PDFs and preserved first-complete outputs. These are measured benchmark facts, not general performance guarantees.
 
-Control contributed clean-directory rebuild comparison, sentence-level explanations for non-identical source passages, and broader browser/Poppler/pypdf/pdfplumber/PDFium checks. The consolidated toolkit adds these as opt-in utilities without copying the Control implementation wholesale.
+Control contributed clean-directory rebuild comparison, sentence-level explanations for non-identical source passages, and a broader browser/Poppler/pypdf/pdfplumber/PDFium validation workflow. The consolidated toolkit adds the reusable fidelity, PDF-structure and rebuild gates as opt-in utilities; browser and alternate-parser checks remain host-selected workflow integrations rather than bundled implementations.
 
 ## Release-candidate additions
 
