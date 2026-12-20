@@ -8,14 +8,33 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+import xml.etree.ElementTree as ET
 import pymupdf as pdf
 
 LIGATURES = "\ufb00\ufb01\ufb02\ufb03\ufb04\ufb05\ufb06"
 WORKFLOW_FIELDS = ("creator", "producer", "creationDate", "modDate")
+XMP_WORKFLOW_FIELDS = {"CreatorTool", "Producer", "CreateDate", "ModifyDate", "MetadataDate"}
 
 
 def _digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _sanitize_xmp(xml: str | None) -> str | None:
+    if not xml:
+        return xml
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError as error:
+        raise ValueError("cannot safely sanitize malformed XMP metadata") from error
+    for element in root.iter():
+        for child in list(element):
+            if child.tag.rsplit("}", 1)[-1] in XMP_WORKFLOW_FIELDS:
+                element.remove(child)
+        for key in list(element.attrib):
+            if key.rsplit("}", 1)[-1] in XMP_WORKFLOW_FIELDS:
+                del element.attrib[key]
+    return ET.tostring(root, encoding="unicode")
 
 
 def add_source_attachment(document, filename: str, data: bytes) -> None:
@@ -56,6 +75,11 @@ def structure(path: str | Path) -> dict:
                 "kind": link.get("kind"),
                 "target": link.get("page"),
                 "uri": link.get("uri", ""),
+                "rect": list(link["from"]) if link.get("from") else None,
+                "file": link.get("file", ""),
+                "nameddest": link.get("nameddest", ""),
+                "to": list(link["to"]) if link.get("to") else None,
+                "zoom": link.get("zoom"),
             })
     result = {
         "pages": len(document),
@@ -76,10 +100,16 @@ def sanitize_metadata(source: str | Path, destination: str | Path) -> dict:
         raise FileExistsError(destination)
     before = structure(source)
     document = pdf.open(source)
+    if document.needs_pass:
+        document.close()
+        raise ValueError("encrypted PDFs require an explicit preservation workflow")
     metadata = document.metadata.copy()
     for field in WORKFLOW_FIELDS:
         metadata[field] = ""
     document.set_metadata(metadata)
+    xmp = _sanitize_xmp(document.get_xml_metadata())
+    if xmp is not None:
+        document.set_xml_metadata(xmp)
     document.save(destination, garbage=0, deflate=False)
     document.close()
     after = structure(destination)

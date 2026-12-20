@@ -17,6 +17,8 @@ class RunMetadata:
             "model_changes": [],
             "model": model,
             "reasoning": reasoning,
+            "initial_model": model,
+            "initial_reasoning": reasoning,
             "resources": resources or {},
             "revision_cycles": 0,
             "events": [],

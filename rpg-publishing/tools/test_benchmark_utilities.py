@@ -17,6 +17,23 @@ from run_metadata import RunMetadata
 
 
 class PdfReviewTests(unittest.TestCase):
+    def test_sanitizer_removes_workflow_xmp_but_keeps_title(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            source, clean = folder / "source.pdf", folder / "clean.pdf"
+            document = pdf.open()
+            document.new_page().insert_text((72, 72), "Text")
+            document.set_metadata({"title": "Published title", "creator": "Workflow", "producer": "Workflow"})
+            document.set_xml_metadata(
+                '<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmp:CreatorTool="SecretWorkflow"/></rdf:RDF></x:xmpmeta>'
+            )
+            document.save(source)
+            sanitize_metadata(source, clean)
+            result = pdf.open(clean)
+            self.assertEqual(result.metadata["title"], "Published title")
+            self.assertNotIn("SecretWorkflow", result.get_xml_metadata() or "")
+            result.close()
+
     def test_blank_pdf_is_not_searchable(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "blank.pdf"
