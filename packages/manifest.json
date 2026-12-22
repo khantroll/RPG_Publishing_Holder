@@ -447,10 +447,11 @@
       "license": "MIT",
       "license_scope": "original instruction text only",
       "changes": [
-        "New RPG publishing method."
+        "New RPG publishing method.",
+        "Require player maps to be built from player-approved data."
       ],
       "files": {
-        "SKILL.md": "4abadda5ed4fa06bee4660ab99b7005062a3e0c189069e350e4ef30580805e75",
+        "SKILL.md": "d1f7cf8cf55d6dfcf77164a7a7f766b12c111ae5f3d22d000e6ec7372b14016f",
         "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
         "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
       },
@@ -486,10 +487,11 @@
       "license": "MIT",
       "license_scope": "original instruction text only",
       "changes": [
-        "New RPG publishing method."
+        "New RPG publishing method.",
+        "Require player maps to be built from player-approved data."
       ],
       "files": {
-        "SKILL.md": "b84cc9167d4fd6f4dcaf6923449f5fa56ee559fac48f13062ed4d67a6c3276b9",
+        "SKILL.md": "7904889d75019d2b54c8baec1c8cb5aeb4db3052590977e90ff79bbebc0a6a9d",
         "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
         "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
       },
@@ -642,10 +644,11 @@
       "license": "MIT",
       "license_scope": "original instruction text only",
       "changes": [
-        "New RPG publishing method."
+        "New RPG publishing method.",
+        "Add a per-location player map check."
       ],
       "files": {
-        "SKILL.md": "181871b333c565a5d78ad9ac8b394798fd0b1007f3cffae8b30fb5eda653d197",
+        "SKILL.md": "ffc2884fa2bc1aa7fa0d1bc8f4ae0da634c93d185467e8852d3943a6ed8b97e7",
         "LICENSE.txt": "edff6497de2f1eb2453d253239be90c96b58e79ccfe313979f6e9df59758ac9f",
         "NOTICE.md": "9e8af9f430cb3a634fa745f3d33fcf0030e58f0bd0d157797058e3d0682d1498"
       },

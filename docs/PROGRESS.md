@@ -124,3 +124,13 @@
 ## 2026-12-18 — v0.5.4 complete publication
 
 Implementation 9e12e37 on PR #1 head 8ed9488. See evaluations/runs/2026-12-18-v054-complete/README.md for commands, skills, hashes, design decisions and review. The three private 37-page books passed the final checks and visual review. All 67 tests passed. Use artifacts/milestones/v054-complete/Black-Pyramid-v054-private.zip for the verified deliverables. Final folders are classic-blue, monochrome-final, parchment and reconciled. Other folders are intermediate evidence. Owner review of the complete books is next. No VTT work.
+
+## 2026-12-22 — player map spoiler rules
+- Branch `player-map-spoiler-rules`, from `v06-benchmark-consolidation` at `d492d3f`. Ported from agent-skill-catalog `48c4b82` (its PR #7).
+- Changed `asc-dungeon-cartography`, `asc-world-cartography`, `asc-rpg-handouts`, `packages/manifest.json` and `AGENTS.md`. Player maps must be built from player-approved data, and each secret location needs its own verdict in the QA report.
+- Reason: in the model-tier benchmark, the kit-assisted Sonnet player map left a clearing at the troll cave and showed the hill cave mouth, while its QA report said no cave was visible.
+- `AGENTS.md` now states that the catalog owns skill text and this repo owns code, tests and benchmark records.
+- Known problem, not fixed: `handout_review.py` flags every tile that matches the referee map, so shared trees and roads fail too (2,029 flags on the benchmark village maps).
+- Commands: `python3 scripts/package_manager.py validate` (19/19) and `python3 -m unittest discover -s tests` (9/9). Tool and geometry tests were not run because no code changed. No map was rendered.
+- `docs/ROADMAP.md` unchanged: no phase or milestone status changed.
+- Next: port the v0.6 text in `asc-rpg-handouts`, `asc-publication-review` and `asc-rpg-publication` back to the catalog, so its copies are complete.
