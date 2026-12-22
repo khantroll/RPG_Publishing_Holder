@@ -134,3 +134,13 @@ Implementation 9e12e37 on PR #1 head 8ed9488. See evaluations/runs/2026-12-18-v0
 - Commands: `python3 scripts/package_manager.py validate` (19/19) and `python3 -m unittest discover -s tests` (9/9). Tool and geometry tests were not run because no code changed. No map was rendered.
 - `docs/ROADMAP.md` unchanged: no phase or milestone status changed.
 - Next: port the v0.6 text in `asc-rpg-handouts`, `asc-publication-review` and `asc-rpg-publication` back to the catalog, so its copies are complete.
+
+## 2026-12-22 — player map review rewrite
+- Branch `fix-player-map-review`, from `v06-benchmark-consolidation` at `d2a226b`.
+- Replaced the whole-map tile comparison in `rpg-publishing/tools/handout_review.py`. It treated the cream background as artwork and failed all shared terrain. The new review looks only at listed secret locations, flags copied artwork, gaps and unusual colors, writes side-by-side crops, and fails until each location has a verdict.
+- `graphical_spoiler_report` and `suspicious_tiles` are removed; only their own test used them. The tile sentence in `asc-rpg-handouts` is gone too, so that file matches agent-skill-catalog `48c4b82`.
+- Tried on the two Sonnet village maps from the model-tier benchmark: both troll-cave clearings, the gray Poludius house and the cave mouth were flagged; ordinary house A was not flagged on either map. The bare hill on the no-kit map was also flagged, as expected for a one-off feature.
+- Limitation: flags are hints. A loose box around the no-kit troll cave missed the gap; a tight one caught it.
+- Tests: tools 36 (1 skipped), geometry 38/38, packages 9/9, skill packages 19/19. Linux, `requirements-rc.txt`.
+- `docs/ROADMAP.md` unchanged: no phase or milestone status changed.
+- Next: use the review in the next publishing run, starting from a freshly built kit.

@@ -13,7 +13,7 @@ Control contributed clean-directory rebuild comparison, sentence-level explanati
 - `rpg-publishing/tools/source_fidelity.py`: character-position and sentence-level comparisons.
 - `rpg-publishing/tools/pdf_review.py`: closed-file searchability, ligature, navigation and attachment checks; metadata sanitization that preserves PDF structures.
 - `rpg-publishing/tools/rebuild_check.py`: two fresh-directory output-tree comparison.
-- `rpg-publishing/tools/handout_review.py`: graphical tile similarity checks in addition to text/filename review.
+- `rpg-publishing/tools/handout_review.py`: per-location player map review with side-by-side crops and required verdicts, in addition to text review.
 - `rpg-publishing/tools/procedural_illustration.py`: seeded, source-independent SVG ornament primitives.
 - `rpg-publishing/tools/run_metadata.py`: starts timing before source analysis and records model changes, reasoning, resources and revision events when supplied.
 
